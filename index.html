@@ -13164,7 +13164,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.105)';
+      const version = ' (v3.6.106)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -28916,6 +28916,36 @@ PERTANYAAN_USER:
 
     let lastProcessedTxaiQuickTxs = [];
 
+    // Fallback riwayat: kalau nominal/kategori belum jelas & tidak ada item berulang yang cocok,
+    // ambil dari transaksi terakhir yang mirip (kategori sama / kata kunci catatan sama).
+    function findHistoryTxForQuick(textOrNote, type, categoryId) {
+      const clean = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      const stop = ['bayar', 'membayar', 'pembayaran', 'byr', 'lunas', 'masuk', 'terima', 'dapat', 'uang', 'transaksi', 'pengeluaran', 'pemasukan', 'bulan', 'ini', 'ke', 'buat', 'untuk', 'dan', 'dari', 'ada'];
+      const toks = s => clean(s).split(/\s+/).filter(w => w.length >= 3 && !stop.includes(w));
+      const userToks = toks(textOrNote);
+      const cats = getCategories().filter(c => c.type === type);
+      const lainnya = cats.find(c => (c.name || '').toLowerCase() === 'lainnya');
+      // Kategori yang namanya disebut langsung di teks (mis. "gaji masuk" -> kategori "Gaji")
+      let namedCat = null;
+      for (const c of cats) {
+        const cn = clean(c.name);
+        if (cn && cn !== 'lainnya' && userToks.some(t => cn.split(' ').includes(t))) { namedCat = c; break; }
+      }
+      const effCatId = (categoryId && !(lainnya && categoryId === lainnya.id)) ? categoryId : (namedCat ? namedCat.id : null);
+      if (!effCatId && userToks.length === 0) return null;
+      let best = null, bestScore = 0;
+      for (const t of getTransactions()) {
+        if (!t || t.type !== type || t.isDraft || !(Number(t.amount) > 0)) continue;
+        let score = 0;
+        if (effCatId && t.categoryId === effCatId) score += 50;
+        const tt = toks(t.note);
+        score += userToks.filter(w => tt.includes(w)).length * 30;
+        if (score < 50) continue;
+        if (score > bestScore || (score === bestScore && best && String(t.date) > String(best.date))) { best = t; bestScore = score; }
+      }
+      return best ? { tx: best, categoryId: effCatId || best.categoryId || null } : null;
+    }
+
     async function processTxaiQuick() {
       if (userTrialStatus === 'habis') {
         openModal('modalTrialHabis');
@@ -29010,9 +29040,22 @@ PERTANYAAN_USER:
             }
           }
 
+          let histWalletId = null;
+          if (!matchedRec) {
+            const hist = findHistoryTxForQuick(it.note || freeTextVal, type, categoryId);
+            if (hist) {
+              if (amount <= 0) amount = Math.round(Number(hist.tx.amount) || 0);
+              if (hist.categoryId && hist.categoryId !== categoryId) {
+                categoryId = hist.categoryId;
+                categoryObj = categoryById(categoryId);
+              }
+              if (!(it && it.wallet)) histWalletId = hist.tx.walletId || null;
+            }
+          }
+
           const isDraft = amount <= 0;
           const isFromMedia = txaiQuickFiles.length > 0;
-          let targetWalletId = (matchedRec && matchedRec.walletId) ? matchedRec.walletId : null;
+          let targetWalletId = (matchedRec && matchedRec.walletId) ? matchedRec.walletId : histWalletId;
           if (!targetWalletId) {
             targetWalletId = resolveWalletId(it && it.wallet, wallets, isFromMedia, { note, category: categoryObj ? categoryObj.name : (it && it.category) });
           }
