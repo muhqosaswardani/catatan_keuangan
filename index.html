@@ -13213,7 +13213,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.107)';
+      const version = ' (v3.6.108)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -15029,7 +15029,9 @@
       const startDate = new Date(startStr + 'T00:00:00');
       let y = startDate.getFullYear(), m = startDate.getMonth();
 
-      if (dayOfMonth < resetDay) {
+      // Siklus yang mulai di tgl reset > 15 (default 25) sebagian besar jatuh di bulan berikutnya, jadi SEMUA tanggal
+      // jatuh tempo (termasuk tgl >= tgl reset, mis. tgl 31) dihitung untuk bulan berikutnya, bukan bulan berjalan.
+      if (dayOfMonth < resetDay || resetDay > 15) {
         m = m === 11 ? 0 : m + 1;
         if (m === 0) y++;
       }
@@ -26011,7 +26013,9 @@ Keluarkan JSON dengan schema:
       let y = startDate.getFullYear();
       let m = startDate.getMonth();
 
-      if (dayOfMonth < resetDay) {
+      // Siklus yang mulai di tgl reset > 15 (default 25) sebagian besar jatuh di bulan berikutnya, jadi SEMUA tanggal
+      // jatuh tempo (termasuk tgl >= tgl reset, mis. tgl 31) dihitung untuk bulan berikutnya, bukan bulan berjalan.
+      if (dayOfMonth < resetDay || resetDay > 15) {
         m = m === 11 ? 0 : m + 1;
         if (m === 0) y++;
       }

@@ -49,7 +49,9 @@ function computeInitialDueDate(dayOfMonth: number, baseDateStr: string, resetDay
   let y = startDate.getFullYear();
   let m = startDate.getMonth();
 
-  if (dayOfMonth < resetDay) {
+  // Siklus yang mulai di tgl reset > 15 (default 25): semua tgl jatuh tempo (termasuk tgl >= tgl reset, mis. 31)
+  // dihitung untuk bulan berikutnya, bukan bulan berjalan.
+  if (dayOfMonth < resetDay || resetDay > 15) {
     m = m === 11 ? 0 : m + 1;
     if (m === 0) y++;
   }
