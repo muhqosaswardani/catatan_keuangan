@@ -2959,6 +2959,52 @@
       background: var(--income-soft);
     }
 
+    .scan-type-select[data-type="transfer"] {
+      color: var(--transfer);
+      border-color: var(--transfer);
+      background: var(--transfer-soft);
+    }
+
+    .scan-tr-wallets {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .scan-tr-wallets > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scan-tr-swap,
+    .tr-swap-btn {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, .12);
+      background: var(--surface);
+      color: var(--transfer);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .scan-tr-swap:active,
+    .tr-swap-btn:active {
+      transform: scale(.92);
+    }
+
+    .tr-swap-row {
+      display: flex;
+      justify-content: center;
+      margin: -4px 0 -4px;
+      position: relative;
+      z-index: 1;
+    }
+
     .scan-row-del {
       margin-left: auto;
       background: none;
@@ -9390,6 +9436,9 @@
               </svg>
             </button>
           </div>
+          <div class="tr-swap-row">
+            <button type="button" class="tr-swap-btn" onclick="swapTrWallets()" aria-label="Tukar dompet asal dan tujuan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
           <div class="field" id="trToField">
             <label>Ke Dompet</label>
             <button type="button" class="picker-btn" id="trToBtn" onclick="openTrToPicker()">
@@ -13164,7 +13213,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.106)';
+      const version = ' (v3.6.107)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -17994,13 +18043,14 @@
         '   - "jadi tadi pagi aku ke pasar beli sayur 25rb terus mampir warkop ngopi 8rb abis itu ke bengkel benerin ban bocor 15rb" (contoh gaya transkrip VN panjang tanpa koma/pemisah jelas) → HARUS dipecah jadi 3 transaksi terpisah berdasarkan pergantian konteks aktivitas: (1) expense "Beli sayur di pasar" 25000, (2) expense "Ngopi di warkop" 8000, (3) expense "Tambal ban bocor" 15000 — JANGAN digabung jadi satu transaksi besar atau dianggap gagal parse hanya karena tidak ada tanda baca pemisah.\n' +
         '6. ATURAN PENULISAN KETERANGAN (NOTE): Wajib tulis keterangan ("note") secara rapi, ringkas, bersih, dan menggunakan huruf kapital di awal setiap kata (Title Case / Capital Case). WAJIB perbaiki kesalahan ketik (typo), singkatan informal/slang, dan kata berulang (Contoh: "paket internet pket malem" menjadi "Paket Internet Malam", "mkn ns pdg" menjadi "Makan Nasi Padang", "isi bnsin mtor" menjadi "Isi Bensin Motor", "byr wifi" menjadi "Bayar Wifi", "blanja di indomaret" menjadi "Belanja Indomaret"). Jangan salin mentah-mentah typo atau kata berulang dari teks user!\n\n' +
         '7. TRANSFER ANTAR DOMPET:\n' +
-        '   - Jika user meminta transfer uang antar dompet (misal: "transfer 200rb dari cash ke bank", "transfer dari bca ke gopay 100k", "pindahin 50rb dari cash ke bank", "dari cash ke bank transfer 200rb"):\n' +
-        '     * Set "type": "transfer"\n' +
-        '     * Set "sourceWallet": nama dompet asal persis sesuai daftar dompet (misal "Cash" atau "Bank/E-walet")\n' +
-        '     * Set "destWallet": nama dompet tujuan persis sesuai daftar dompet\n' +
-        '     * Set "amount": nominal yang ditransfer\n' +
-        '     * Set "category": "Transfer"\n' +
-        '     * Set "note": keterangan transfer (misal: "Transfer Dari Cash Ke Bank/E-walet")\n\n' +
+        '   - Transfer antar dompet = perpindahan uang dari SATU dompet milik user ke DOMPET LAIN milik user. Ini BUKAN pemasukan dan BUKAN pengeluaran, jadi WAJIB type "transfer" (otomatis tidak masuk hitungan laporan pemasukan/pengeluaran).\n' +
+        '   - HANYA buat transfer jika user menyebut SECARA SPESIFIK dua dompet (asal DAN tujuan), ATAU memakai istilah baku berikut:\n' +
+        '     * "setor tunai" / "setor cash" / "nyetor tunai" = transfer dari Cash ke Bank/E-walet (sourceWallet = dompet Cash, destWallet = dompet Bank/E-walet).\n' +
+        '     * "tarik tunai" / "tarik cash" / "ambil tunai" / "tarik di ATM" = transfer dari Bank/E-walet ke Cash (sourceWallet = dompet Bank/E-walet, destWallet = dompet Cash).\n' +
+        '     * "transfer dari bank ke cash", "bank ke cash", "cash ke bank", "dari tunai ke bank", "pindahin dari cash ke bank", "transfer dari bca ke gopay 100k", dst — ikuti arah yang disebut user (dari = asal, ke = tujuan).\n' +
+        '   - Walau nama dompet user adalah "Bank/E-walet", jika user cukup menyebut "bank" / "e-wallet" / "ewallet" / nama bank / nama e-wallet, itu MERUJUK ke dompet Bank/E-walet (atau dompet bank/e-wallet yang paling cocok di daftar dompet). Begitu juga "cash" / "tunai" / "kontan" merujuk ke dompet Cash.\n' +
+        '   - JANGAN buat transfer jika hanya satu sisi yang jelas dan sisi lainnya orang/merchant (misal "transfer ke Maya 100rb", "bayar listrik lewat bank" = expense biasa).\n' +
+        '   - Untuk transfer: "type": "transfer", "sourceWallet" & "destWallet" = nama dompet persis sesuai daftar dompet, "amount" = nominal, "category": "Transfer", "note" = keterangan rapi (misal "Setor Tunai", "Tarik Tunai", "Transfer Dari Cash Ke Bank/E-walet"). JANGAN isi field "wallet" untuk transfer dan JANGAN buat transaksi expense/income tambahan untuk transfer yang sama.\n\n' +
         'Pola umumnya: SELAMA ada kata benda/kata kerja/nama tempat/aktivitas apapun yang berpotensi berkaitan aktivitas ekonomi (benerin/ganti/servis/parkir/potong/tambal/beli/bayar/jual/dapat/dsb, ATAU sekadar nama barang/jasa/tempat tanpa kata kerja sama sekali) — walau ditulis santai, typo, terlalu singkat, nominalnya pakai istilah gaul, ATAU tanpa nominal sama sekali — WAJIB tetap dibuatkan objek transaksinya. JANGAN biarkan ketidakpastian soal kategori, kejelasan nominal, ATAU singkatnya kalimat membuatmu menolak keseluruhan transaksinya; pilih tebakan terbaik dan tetap keluarkan objeknya. Array kosong [] HANYA untuk 3 kategori sempit di aturan 0.\n\n' +
         'Keluaran (Output) yang harus kamu berikan HANYA berupa array JSON berisi objek-objek transaksi tersebut (field standar: order, date, type, amount, note, category, isDuplicateRead — tambahkan "groupId" dan "groupTotal" HANYA untuk kasus alokasi di poin 5), tanpa penjelasan markdown, tanpa code fence.';
       const parts = [{ text: promptText }];
@@ -18089,6 +18139,9 @@
       // Tidak menyentuh baris hasil baca struk/mutasi yang sudah punya amount > 0 seperti biasa.
       applyAiGroupAllocationScaling(rows);
       applyAiHistoryAmountFallback(rows);
+      // Transfer antar dompet: pastikan setor tunai / tarik tunai / "bank ke cash" dst terdeteksi
+      // sebagai transfer & dompet asal-tujuannya ter-resolve ("bank" => dompet Bank/E-walet).
+      applyAiTransferSafeguard(rows, freeText);
       return rows;
     }
     // Menyesuaikan baris-baris yang dikelompokkan AI lewat "groupId"/"groupTotal" (kasus 1 total
@@ -19060,6 +19113,100 @@
       const cats = getCategories().filter(c => c.type === type);
       return cats.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escAttr(c.name)}</option>`).join('');
     }
+    /* ===== Transfer antar dompet di Transaksi AI Cepat ===== */
+    function matchTransferWallet(name, wallets) {
+      wallets = wallets || getWallets();
+      const raw = String(name || '').trim().toLowerCase();
+      if (!raw) return null;
+      let m = wallets.find(w => (w.name || '').toLowerCase() === raw);
+      if (m) return m;
+      m = wallets.find(w => { const n = (w.name || '').toLowerCase(); return n.includes(raw) || (n.length >= 3 && raw.includes(n)); });
+      if (m) return m;
+      for (const w of wallets) {
+        const tokens = (w.name || '').toLowerCase().split(/[\s\/\-_.,]+/).filter(t => t.length >= 3 && t !== 'dompet' && t !== 'rekening');
+        if (tokens.some(t => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(raw))) return w;
+      }
+      if (CASH_KEYWORDS_REGEX.test(raw) && !BANK_EWALLET_KEYWORDS_REGEX.test(raw)) return getCashWallet(wallets) || null;
+      if (BANK_EWALLET_KEYWORDS_REGEX.test(raw)) return getBankOrEwallet(wallets) || null;
+      return null;
+    }
+    function counterpartWalletId(id, wallets) {
+      wallets = wallets || getWallets();
+      const w = wallets.find(x => x.id === id);
+      if (!w) return null;
+      const cashW = getCashWallet(wallets), bankW = getBankOrEwallet(wallets);
+      if (cashW && cashW.id === id && bankW && bankW.id !== id) return bankW.id;
+      if (bankW && bankW.id === id && cashW && cashW.id !== id) return cashW.id;
+      const other = wallets.find(x => x.id !== id);
+      return other ? other.id : null;
+    }
+    function detectAiTransferIdiom(text, wallets) {
+      const t = String(text || '').toLowerCase();
+      if (!t) return null;
+      wallets = wallets || getWallets();
+      const cashW = getCashWallet(wallets), bankW = getBankOrEwallet(wallets);
+      if (/\b(setor|nyetor|setoran)\s*(tunai|cash|kontan)\b/.test(t)) {
+        return (cashW && bankW && cashW.id !== bankW.id) ? { src: cashW.id, dst: bankW.id, note: 'Setor Tunai' } : null;
+      }
+      if (/\b(tarik|narik|ambil)\s*(tunai|cash|kontan)\b/.test(t)) {
+        return (cashW && bankW && cashW.id !== bankW.id) ? { src: bankW.id, dst: cashW.id, note: 'Tarik Tunai' } : null;
+      }
+      const GEN = '(?:bank|cash|tunai|kontan|e-?wallet|ewallet|e-?walet|ewalet)';
+      const verb = /\b(transfer|tf|pindah(?:in|kan)?|kirim|mutasi)\b/.test(t);
+      const reDari = /\bdari\s+([a-z0-9\/\-]+)\s+(?:ke|menuju)\s+([a-z0-9\/\-]+)/;
+      const reGen = new RegExp('\\b(' + GEN + ')\\s+(?:ke|->|\u2192)\\s+(' + GEN + ')\\b');
+      const m = (verb ? (t.match(reDari) || t.match(reGen)) : t.match(reGen));
+      if (!m) return null;
+      const a = matchTransferWallet(m[1], wallets), b = matchTransferWallet(m[2], wallets);
+      if (!a || !b || a.id === b.id) return null;
+      return { src: a.id, dst: b.id, note: 'Transfer Dari ' + a.name + ' Ke ' + b.name };
+    }
+    function applyAiTransferSafeguard(rows, freeText) {
+      const wallets = getWallets();
+      const whole = detectAiTransferIdiom(freeText, wallets);
+      rows.forEach(r => {
+        let idiom = detectAiTransferIdiom(r.note, wallets);
+        if (!idiom && whole && rows.length === 1) idiom = whole;
+        if (r.type !== 'transfer') {
+          if (!idiom) return;
+          const generic = !r.note || /^(pengeluaran|pemasukan|transaksi|lainnya|transfer)$/i.test(String(r.note).trim());
+          r.type = 'transfer';
+          r.categoryId = null;
+          if (generic) r.note = idiom.note;
+        }
+        let srcId = null, dstId = null;
+        if (idiom) { srcId = idiom.src; dstId = idiom.dst; }
+        else {
+          const s1 = matchTransferWallet(r.sourceWallet, wallets), d1 = matchTransferWallet(r.destWallet, wallets);
+          srcId = s1 ? s1.id : null; dstId = d1 ? d1.id : null;
+          if (srcId && !dstId) dstId = counterpartWalletId(srcId, wallets);
+          if (dstId && !srcId) srcId = counterpartWalletId(dstId, wallets);
+          if (srcId && srcId === dstId) dstId = counterpartWalletId(srcId, wallets);
+        }
+        r.walletId = srcId; r.toWalletId = dstId;
+      });
+    }
+    function aiWalletOptionsHtml(sel) {
+      return getWallets().map(w => '<option value="' + w.id + '"' + (w.id === sel ? ' selected' : '') + '>' + escAttr(w.name) + '</option>').join('');
+    }
+    function onAiTrWalletChange(rowId, which) {
+      const row = aiScanRows.find(r => r.id === rowId);
+      const srcEl = document.getElementById('aiSrc_' + rowId), dstEl = document.getElementById('aiDst_' + rowId);
+      if (!row || !srcEl || !dstEl) return;
+      // Kalau dompet yang dipilih sama dengan sisi lainnya, sisi lainnya otomatis ditukar ke pilihan sebelumnya
+      if (srcEl.value === dstEl.value) {
+        if (which === 'src') dstEl.value = row.walletId || counterpartWalletId(srcEl.value) || dstEl.value;
+        else srcEl.value = row.toWalletId || counterpartWalletId(dstEl.value) || srcEl.value;
+      }
+      row.walletId = srcEl.value; row.toWalletId = dstEl.value;
+    }
+    function swapAiTrWallets(rowId) {
+      const row = aiScanRows.find(r => r.id === rowId);
+      const srcEl = document.getElementById('aiSrc_' + rowId), dstEl = document.getElementById('aiDst_' + rowId);
+      if (!row || !srcEl || !dstEl) return;
+      const tmp = srcEl.value; srcEl.value = dstEl.value; dstEl.value = tmp;
+      row.walletId = srcEl.value; row.toWalletId = dstEl.value;
+    }
     function renderAiScanRows() {
       const wrap = document.getElementById('aiScanRowsWrap');
       if (aiScanRows.length === 0) {
@@ -19092,6 +19239,7 @@
       <select class="scan-type-select" data-type="${row.type}" onchange="setAiRowType('${row.id}', this.value)">
         <option value="expense" ${row.type === 'expense' ? 'selected' : ''}>Pengeluaran</option>
         <option value="income" ${row.type === 'income' ? 'selected' : ''}>Pemasukan</option>
+        <option value="transfer" ${row.type === 'transfer' ? 'selected' : ''}>Transfer</option>
       </select>
       ${dupBadge}${historyBadge}${estimateBadge}${manualBadge}
       <button type="button" class="scan-row-del" onclick="deleteAiRow('${row.id}')" aria-label="Hapus">
@@ -19101,7 +19249,13 @@
     <div class="scan-fields">
       <div><label>Tanggal</label><input type="date" id="aiDate_${row.id}" value="${row.date}" autocomplete="off" autocorrect="off" spellcheck="false"></div>
       <div><label>Nominal</label><input type="text" id="aiAmt_${row.id}" inputmode="decimal" value="${row.amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}" oninput="formatThousandInput(this)" autocomplete="off" autocorrect="off" spellcheck="false"></div>
-      <div class="full"><label>Kategori</label><select id="aiCat_${row.id}">${categoryOptionsHtml(row.type, row.categoryId)}</select></div>
+      ${row.type === 'transfer'
+        ? `<div class="full scan-tr-wallets">
+        <div><label>Dari Dompet</label><select id="aiSrc_${row.id}" onchange="onAiTrWalletChange('${row.id}','src')">${aiWalletOptionsHtml(row.walletId)}</select></div>
+        <button type="button" class="scan-tr-swap" onclick="swapAiTrWallets('${row.id}')" aria-label="Tukar dompet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div><label>Ke Dompet</label><select id="aiDst_${row.id}" onchange="onAiTrWalletChange('${row.id}','dst')">${aiWalletOptionsHtml(row.toWalletId)}</select></div>
+      </div><select id="aiCat_${row.id}" style="display:none"></select>`
+        : `<div class="full"><label>Kategori</label><select id="aiCat_${row.id}">${categoryOptionsHtml(row.type, row.categoryId)}</select></div>`}
       <div class="full"><label>Keterangan</label><textarea id="aiNote_${row.id}" rows="2" oninput="autoResizeTextarea(this)" autocomplete="off" autocorrect="off" spellcheck="false">${escAttr(row.note)}</textarea></div>
     </div>
   </div>`;
@@ -19109,15 +19263,27 @@
     function setAiRowType(rowId, type) {
       const row = aiScanRows.find(r => r.id === rowId);
       if (!row) return;
+      // Simpan dulu isian yang sudah diketik user supaya tidak hilang saat baris dirender ulang
+      const dateEl = document.getElementById('aiDate_' + rowId);
+      const amtEl = document.getElementById('aiAmt_' + rowId);
+      const noteEl = document.getElementById('aiNote_' + rowId);
+      if (dateEl && dateEl.value) row.date = dateEl.value;
+      if (amtEl) row.amount = parseRupiahInput(amtEl.value);
+      if (noteEl) row.note = noteEl.value;
       row.type = type;
+      if (type === 'transfer') {
+        const wallets = getWallets();
+        if (!row.walletId || !wallets.some(w => w.id === row.walletId)) row.walletId = aiWalletValue || (wallets[0] && wallets[0].id) || null;
+        if (!row.toWalletId || row.toWalletId === row.walletId || !wallets.some(w => w.id === row.toWalletId)) row.toWalletId = counterpartWalletId(row.walletId, wallets);
+        row.categoryId = null;
+      } else {
+        row.categoryId = guessCategoryForNote(row.note, type);
+      }
       const rowEl = document.querySelector('.scan-row[data-row-id="' + rowId + '"]');
       if (!rowEl) return;
-      const selectEl = rowEl.querySelector('.scan-type-select');
-      if (selectEl) selectEl.dataset.type = type;
-      const noteEl = document.getElementById('aiNote_' + rowId);
-      const note = noteEl ? noteEl.value : row.note;
-      row.categoryId = guessCategoryForNote(note, type);
-      document.getElementById('aiCat_' + rowId).innerHTML = categoryOptionsHtml(type, row.categoryId);
+      rowEl.outerHTML = renderAiRowHtml(row);
+      const fresh = document.querySelector('.scan-row[data-row-id="' + rowId + '"]');
+      if (fresh) fresh.querySelectorAll('textarea').forEach(autoResizeTextarea);
     }
     function deleteAiRow(rowId) {
       aiScanRows = aiScanRows.filter(r => r.id !== rowId);
@@ -19149,14 +19315,16 @@
 
         if (row.type === 'transfer') {
           const wallets = getWallets();
-          let srcId = row.walletId || aiWalletValue;
-          let dstId = row.toWalletId;
-          if (row.sourceWallet) {
-            const m = wallets.find(w => w.name && w.name.toLowerCase() === String(row.sourceWallet).toLowerCase());
+          const srcSel = document.getElementById('aiSrc_' + row.id);
+          const dstSel = document.getElementById('aiDst_' + row.id);
+          let srcId = srcSel ? srcSel.value : (row.walletId || aiWalletValue);
+          let dstId = dstSel ? dstSel.value : row.toWalletId;
+          if (!srcSel && row.sourceWallet) {
+            const m = matchTransferWallet(row.sourceWallet, wallets);
             if (m) srcId = m.id;
           }
-          if (row.destWallet) {
-            const m = wallets.find(w => w.name && w.name.toLowerCase() === String(row.destWallet).toLowerCase());
+          if (!dstSel && row.destWallet) {
+            const m = matchTransferWallet(row.destWallet, wallets);
             if (m) dstId = m.id;
           }
           if (!srcId && row.wallet) {
@@ -19180,6 +19348,8 @@
             row.date = date;
             row.note = note;
             row.amount = amount;
+            row.walletId = srcId;
+            row.toWalletId = dstId;
             remaining.push(row);
           }
           return;
@@ -19671,11 +19841,28 @@
     }
     function openTrFromPicker() {
       const options = getWallets().map(w => ({ value: w.id, label: w.name }));
-      openPicker('Dari Dompet', options, trFromValue, v => { trFromValue = v; updateTrLabels(); });
+      openPicker('Dari Dompet', options, trFromValue, v => {
+        // Kalau dompet asal yang dipilih sama dengan dompet tujuan, tujuan otomatis pindah ke dompet asal sebelumnya
+        if (v === trToValue) trToValue = trFromValue;
+        trFromValue = v;
+        const f = document.getElementById('trToField'); if (f) f.classList.remove('invalid');
+        updateTrLabels();
+      });
     }
     function openTrToPicker() {
       const options = getWallets().map(w => ({ value: w.id, label: w.name }));
-      openPicker('Ke Dompet', options, trToValue, v => { trToValue = v; updateTrLabels(); });
+      openPicker('Ke Dompet', options, trToValue, v => {
+        // Kalau dompet tujuan yang dipilih sama dengan dompet asal, asal otomatis pindah ke dompet tujuan sebelumnya
+        if (v === trFromValue) trFromValue = trToValue;
+        trToValue = v;
+        const f = document.getElementById('trToField'); if (f) f.classList.remove('invalid');
+        updateTrLabels();
+      });
+    }
+    function swapTrWallets() {
+      const tmp = trFromValue; trFromValue = trToValue; trToValue = tmp;
+      const f = document.getElementById('trToField'); if (f) f.classList.remove('invalid');
+      updateTrLabels();
     }
 
     function openTransferModal(opts) {
