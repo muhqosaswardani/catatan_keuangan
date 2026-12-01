@@ -13213,7 +13213,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.108)';
+      const version = ' (v3.6.109)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -18046,12 +18046,12 @@
         '6. ATURAN PENULISAN KETERANGAN (NOTE): Wajib tulis keterangan ("note") secara rapi, ringkas, bersih, dan menggunakan huruf kapital di awal setiap kata (Title Case / Capital Case). WAJIB perbaiki kesalahan ketik (typo), singkatan informal/slang, dan kata berulang (Contoh: "paket internet pket malem" menjadi "Paket Internet Malam", "mkn ns pdg" menjadi "Makan Nasi Padang", "isi bnsin mtor" menjadi "Isi Bensin Motor", "byr wifi" menjadi "Bayar Wifi", "blanja di indomaret" menjadi "Belanja Indomaret"). Jangan salin mentah-mentah typo atau kata berulang dari teks user!\n\n' +
         '7. TRANSFER ANTAR DOMPET:\n' +
         '   - Transfer antar dompet = perpindahan uang dari SATU dompet milik user ke DOMPET LAIN milik user. Ini BUKAN pemasukan dan BUKAN pengeluaran, jadi WAJIB type "transfer" (otomatis tidak masuk hitungan laporan pemasukan/pengeluaran).\n' +
-        '   - HANYA buat transfer jika user menyebut SECARA SPESIFIK dua dompet (asal DAN tujuan), ATAU memakai istilah baku berikut:\n' +
+        '   - HANYA buat transfer jika user menyebut DUA dompet berbeda (mis. bank & cash, bank & tunai, bca & gopay; kata "transfer" TIDAK wajib ada), ATAU memakai istilah baku berikut:\n' +
         '     * "setor tunai" / "setor cash" / "nyetor tunai" = transfer dari Cash ke Bank/E-walet (sourceWallet = dompet Cash, destWallet = dompet Bank/E-walet).\n' +
         '     * "tarik tunai" / "tarik cash" / "ambil tunai" / "tarik di ATM" = transfer dari Bank/E-walet ke Cash (sourceWallet = dompet Bank/E-walet, destWallet = dompet Cash).\n' +
         '     * "transfer dari bank ke cash", "bank ke cash", "cash ke bank", "dari tunai ke bank", "pindahin dari cash ke bank", "transfer dari bca ke gopay 100k", dst — ikuti arah yang disebut user (dari = asal, ke = tujuan).\n' +
         '   - Walau nama dompet user adalah "Bank/E-walet", jika user cukup menyebut "bank" / "e-wallet" / "ewallet" / nama bank / nama e-wallet, itu MERUJUK ke dompet Bank/E-walet (atau dompet bank/e-wallet yang paling cocok di daftar dompet). Begitu juga "cash" / "tunai" / "kontan" merujuk ke dompet Cash.\n' +
-        '   - JANGAN buat transfer jika hanya satu sisi yang jelas dan sisi lainnya orang/merchant (misal "transfer ke Maya 100rb", "bayar listrik lewat bank" = expense biasa).\n' +
+        '   - Kata "transfer" SAJA tidak cukup. JANGAN buat transfer jika hanya satu sisi yang jelas dan sisi lainnya orang/merchant (misal "transfer ke Maya 100rb", "transfer ke Nabila", "bayar listrik lewat bank" = expense biasa). JANGAN menebak dompet tujuan.\n' +
         '   - Untuk transfer: "type": "transfer", "sourceWallet" & "destWallet" = nama dompet persis sesuai daftar dompet, "amount" = nominal, "category": "Transfer", "note" = keterangan rapi (misal "Setor Tunai", "Tarik Tunai", "Transfer Dari Cash Ke Bank/E-walet"). JANGAN isi field "wallet" untuk transfer dan JANGAN buat transaksi expense/income tambahan untuk transfer yang sama.\n\n' +
         'Pola umumnya: SELAMA ada kata benda/kata kerja/nama tempat/aktivitas apapun yang berpotensi berkaitan aktivitas ekonomi (benerin/ganti/servis/parkir/potong/tambal/beli/bayar/jual/dapat/dsb, ATAU sekadar nama barang/jasa/tempat tanpa kata kerja sama sekali) — walau ditulis santai, typo, terlalu singkat, nominalnya pakai istilah gaul, ATAU tanpa nominal sama sekali — WAJIB tetap dibuatkan objek transaksinya. JANGAN biarkan ketidakpastian soal kategori, kejelasan nominal, ATAU singkatnya kalimat membuatmu menolak keseluruhan transaksinya; pilih tebakan terbaik dan tetap keluarkan objeknya. Array kosong [] HANYA untuk 3 kategori sempit di aturan 0.\n\n' +
         'Keluaran (Output) yang harus kamu berikan HANYA berupa array JSON berisi objek-objek transaksi tersebut (field standar: order, date, type, amount, note, category, isDuplicateRead — tambahkan "groupId" dan "groupTotal" HANYA untuk kasus alokasi di poin 5), tanpa penjelasan markdown, tanpa code fence.';
@@ -19122,7 +19122,7 @@
       if (!raw) return null;
       let m = wallets.find(w => (w.name || '').toLowerCase() === raw);
       if (m) return m;
-      m = wallets.find(w => { const n = (w.name || '').toLowerCase(); return n.includes(raw) || (n.length >= 3 && raw.includes(n)); });
+      m = wallets.find(w => { const n = (w.name || '').toLowerCase(); return (raw.length >= 3 && n.includes(raw)) || (n.length >= 3 && raw.includes(n)); });
       if (m) return m;
       for (const w of wallets) {
         const tokens = (w.name || '').toLowerCase().split(/[\s\/\-_.,]+/).filter(t => t.length >= 3 && t !== 'dompet' && t !== 'rekening');
@@ -19142,50 +19142,134 @@
       const other = wallets.find(x => x.id !== id);
       return other ? other.id : null;
     }
+    // Cari referensi dompet di teks: cash/tunai/kontan => dompet Cash; bank/ewallet/nama bank => dompet Bank/E-walet;
+    // nama dompet user sendiri juga dikenali. Kata "transfer"/"tf" SENDIRIAN bukan referensi dompet.
+    function findWalletRefs(text, wallets) {
+      const t = String(text || '').toLowerCase();
+      const cashW = getCashWallet(wallets), bankW = getBankOrEwallet(wallets);
+      const refs = [];
+      const overlaps = (idx, len) => refs.some(r => idx < r.idx + r.len && r.idx < idx + len);
+      wallets.forEach(w => {
+        const nm = (w.name || '').toLowerCase().trim();
+        const toks = nm.split(/[\s\/\-_.,]+/).filter(x => x.length >= 3 && x !== 'dompet' && x !== 'rekening');
+        [nm].concat(toks).filter(Boolean).forEach(tok => {
+          const re = new RegExp('(^|[^a-z0-9])(' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![a-z0-9])', 'g');
+          let m;
+          while ((m = re.exec(t))) {
+            const idx = m.index + m[1].length;
+            if (!overlaps(idx, m[2].length)) refs.push({ idx, len: m[2].length, w });
+          }
+        });
+      });
+      const addGeneric = (re, w) => {
+        if (!w) return;
+        let m;
+        while ((m = re.exec(t))) {
+          const idx = m.index + m[1].length;
+          if (!overlaps(idx, m[2].length)) refs.push({ idx, len: m[2].length, w });
+        }
+      };
+      addGeneric(/(^|[^a-z0-9])(cash|tunai|kontan)(?![a-z0-9])/g, cashW);
+      addGeneric(/(^|[^a-z0-9])(bank|bca|bni|bri|mandiri|bsi|jago|seabank|cimb|permata|gopay|go\s*pay|ovo|dana|shopeepay|spay|linkaja|e-?wallet|ewallet|e-?walet|ewalet|rekening)(?![a-z0-9])/g, bankW);
+      return refs.sort((x, y) => x.idx - y.idx);
+    }
+    // Transfer antar dompet HANYA terdeteksi kalau:
+    //  (a) "setor tunai" (Cash -> Bank) / "tarik tunai" (Bank -> Cash), atau
+    //  (b) ada DUA referensi dompet berbeda (mis. bank & cash / bank & tunai) dengan petunjuk arah dari/ke.
+    // Kata "transfer" saja (mis. "transfer ke Nabila") BUKAN transfer antar dompet.
     function detectAiTransferIdiom(text, wallets) {
       const t = String(text || '').toLowerCase();
-      if (!t) return null;
+      if (!t.trim()) return null;
       wallets = wallets || getWallets();
       const cashW = getCashWallet(wallets), bankW = getBankOrEwallet(wallets);
       if (/\b(setor|nyetor|setoran)\s*(tunai|cash|kontan)\b/.test(t)) {
-        return (cashW && bankW && cashW.id !== bankW.id) ? { src: cashW.id, dst: bankW.id, note: 'Setor Tunai' } : null;
+        return (cashW && bankW && cashW.id !== bankW.id) ? { src: cashW.id, dst: bankW.id, note: 'Setor Tunai', idiom: true } : null;
       }
       if (/\b(tarik|narik|ambil)\s*(tunai|cash|kontan)\b/.test(t)) {
-        return (cashW && bankW && cashW.id !== bankW.id) ? { src: bankW.id, dst: cashW.id, note: 'Tarik Tunai' } : null;
+        return (cashW && bankW && cashW.id !== bankW.id) ? { src: bankW.id, dst: cashW.id, note: 'Tarik Tunai', idiom: true } : null;
       }
-      const GEN = '(?:bank|cash|tunai|kontan|e-?wallet|ewallet|e-?walet|ewalet)';
-      const verb = /\b(transfer|tf|pindah(?:in|kan)?|kirim|mutasi)\b/.test(t);
-      const reDari = /\bdari\s+([a-z0-9\/\-]+)\s+(?:ke|menuju)\s+([a-z0-9\/\-]+)/;
-      const reGen = new RegExp('\\b(' + GEN + ')\\s+(?:ke|->|\u2192)\\s+(' + GEN + ')\\b');
-      const m = (verb ? (t.match(reDari) || t.match(reGen)) : t.match(reGen));
-      if (!m) return null;
-      const a = matchTransferWallet(m[1], wallets), b = matchTransferWallet(m[2], wallets);
-      if (!a || !b || a.id === b.id) return null;
-      return { src: a.id, dst: b.id, note: 'Transfer Dari ' + a.name + ' Ke ' + b.name };
+      if (!/\b(dari|ke|menuju)\b|->|\u2192/.test(t)) return null;
+      const refs = findWalletRefs(t, wallets);
+      if (refs.length < 2) return null;
+      const r1 = refs[0];
+      const r2 = refs.find(r => r.w.id !== r1.w.id);
+      if (!r2) return null;
+      const before = (r) => t.slice(Math.max(0, r.idx - 14), r.idx);
+      let src = r1.w, dst = r2.w;
+      if (/(\bke|\bmenuju|\bto|->|\u2192)\s*$/.test(before(r1)) || /\bdari\s*$/.test(before(r2))) { src = r2.w; dst = r1.w; }
+      return { src: src.id, dst: dst.id, note: 'Transfer Dari ' + src.name + ' Ke ' + dst.name };
+    }
+    // Normalisasi hasil AI (jalur Transaksi AI Cepat): transfer hanya sah kalau ada bukti dua dompet / setor-tarik tunai.
+    // Selain itu (mis. "transfer ke Nabila") dijadikan pengeluaran biasa dari dompet asal, TANPA menebak dompet tujuan.
+    function normalizeTxaiTransfers(items, freeText) {
+      if (!Array.isArray(items)) return items;
+      const wallets = getWallets();
+      const hasText = String(freeText || '').trim().length > 0;
+      const whole = hasText ? detectAiTransferIdiom(freeText, wallets) : null;
+      const nameOf = id => ((wallets.find(w => w.id === id)) || {}).name || null;
+      const demote = (it, srcName) => {
+        it.type = 'expense';
+        if (srcName) it.wallet = srcName;
+        if (/^transfer$/i.test(String(it.category || '').trim())) it.category = '';
+        delete it.sourceWallet; delete it.destWallet;
+      };
+      items.forEach(it => {
+        if (!it) return;
+        let idiom = detectAiTransferIdiom(it.note, wallets);
+        if (!idiom && whole && items.length === 1) idiom = whole;
+        if (it.type !== 'transfer') {
+          if (idiom && idiom.idiom) {
+            it.type = 'transfer'; it.category = 'Transfer';
+            it.sourceWallet = nameOf(idiom.src); it.destWallet = nameOf(idiom.dst);
+            if (!it.note || /^(pengeluaran|pemasukan|transaksi|lainnya|transfer)$/i.test(String(it.note).trim())) it.note = idiom.note;
+          }
+          return;
+        }
+        const s1 = matchTransferWallet(it.sourceWallet, wallets), d1 = matchTransferWallet(it.destWallet, wallets);
+        if (idiom) {
+          it.sourceWallet = nameOf(idiom.src); it.destWallet = nameOf(idiom.dst);
+          if (!it.note || /^(pengeluaran|pemasukan|transaksi|lainnya|transfer)$/i.test(String(it.note).trim())) it.note = idiom.note;
+          return;
+        }
+        // Ada teks tapi tidak ada bukti dua dompet / setor-tarik tunai => bukan transfer antar dompet
+        if (hasText) { demote(it, s1 ? s1.name : null); return; }
+        // Foto/voice tanpa teks: wajib kedua dompet ter-resolve & berbeda, tidak boleh menebak dompet tujuan
+        if (s1 && d1 && s1.id !== d1.id) { it.sourceWallet = s1.name; it.destWallet = d1.name; return; }
+        demote(it, s1 ? s1.name : null);
+      });
+      return items;
     }
     function applyAiTransferSafeguard(rows, freeText) {
       const wallets = getWallets();
-      const whole = detectAiTransferIdiom(freeText, wallets);
+      const hasText = String(freeText || '').trim().length > 0;
+      const whole = hasText ? detectAiTransferIdiom(freeText, wallets) : null;
+      const nameOf = id => ((wallets.find(w => w.id === id)) || {}).name || null;
       rows.forEach(r => {
         let idiom = detectAiTransferIdiom(r.note, wallets);
         if (!idiom && whole && rows.length === 1) idiom = whole;
         if (r.type !== 'transfer') {
-          if (!idiom) return;
+          if (!idiom || !idiom.idiom) return;
           const generic = !r.note || /^(pengeluaran|pemasukan|transaksi|lainnya|transfer)$/i.test(String(r.note).trim());
-          r.type = 'transfer';
-          r.categoryId = null;
+          r.type = 'transfer'; r.categoryId = null;
           if (generic) r.note = idiom.note;
         }
         let srcId = null, dstId = null;
         if (idiom) { srcId = idiom.src; dstId = idiom.dst; }
         else {
           const s1 = matchTransferWallet(r.sourceWallet, wallets), d1 = matchTransferWallet(r.destWallet, wallets);
-          srcId = s1 ? s1.id : null; dstId = d1 ? d1.id : null;
-          if (srcId && !dstId) dstId = counterpartWalletId(srcId, wallets);
-          if (dstId && !srcId) srcId = counterpartWalletId(dstId, wallets);
-          if (srcId && srcId === dstId) dstId = counterpartWalletId(srcId, wallets);
+          const ok = !hasText && s1 && d1 && s1.id !== d1.id;
+          if (!ok) {
+            // Bukan transfer antar dompet (mis. "transfer ke Nabila") => pengeluaran biasa, tanpa tebak dompet tujuan
+            r.type = 'expense';
+            if (s1) r.walletId = s1.id;
+            r.toWalletId = null; r.sourceWallet = null; r.destWallet = null;
+            r.categoryId = guessCategoryForNote(r.note, 'expense');
+            return;
+          }
+          srcId = s1.id; dstId = d1.id;
         }
         r.walletId = srcId; r.toWalletId = dstId;
+        r.sourceWallet = nameOf(srcId); r.destWallet = nameOf(dstId);
       });
     }
     function aiWalletOptionsHtml(sel) {
@@ -26742,13 +26826,19 @@ Keluarkan JSON dengan schema:
         '   - "amount": kalau nominal TIDAK disebutkan sama sekali di teks → set "amount" ke 0.\n' +
         '   - "date": WAJIB deteksi dulu apakah ada referensi waktu di teks, baru default ke hari ini (' + todayStrVal + ') kalau BENAR-BENAR tidak ada kata/frasa waktu apapun disebutkan. Aturan konversi relatif ke hari ini (' + todayStrVal + '): "kemarin"/"kemaren" = -1 hari; "kemarin lusa" = -2 hari; "N hari (yang) lalu" = -N hari; "seminggu lalu"/"minggu lalu" = -7 hari; "besok" = +1 hari (untuk pencatatan rencana/utang); "tadi pagi/siang/sore/malam", "barusan", "hari ini" = tetap hari ini (0). Nama hari (mis. "senin kemarin", "hari senin") = tanggal hari itu yang paling baru SEBELUM atau SAMA DENGAN hari ini. Tanggal eksplisit (mis. "tanggal 20", "20 agustus") = tanggal tsb, asumsikan bulan/tahun berjalan kalau tidak lengkap, mundurkan ke bulan sebelumnya kalau hasilnya di masa depan. Field "date" WAJIB tetap terisi (YYYY-MM-DD).\n\n' +
         '5. TRANSFER ANTAR DOMPET:\n' +
-        '   - Jika user meminta transfer uang antar dompet (misal: "transfer 200rb dari cash ke bank", "transfer dari bca ke gopay 100k", "pindahin 50rb dari cash ke bank", "dari cash ke bank transfer 200rb"):\n' +
-        '     * Set "type": "transfer"\n' +
-        '     * Set "sourceWallet": nama dompet asal persis sesuai daftar dompet (misal: "Cash" atau "Bank/E-walet")\n' +
-        '     * Set "destWallet": nama dompet tujuan persis sesuai daftar dompet\n' +
-        '     * Set "amount": nominal yang ditransfer\n' +
-        '     * Set "category": "Transfer"\n' +
-        '     * Set "note": keterangan transfer (misal: "Transfer Dari Cash Ke Bank/E-walet")\n\n' +
+        '   - Transfer antar dompet = uang pindah dari SATU dompet milik user ke DOMPET LAIN milik user. Ini BUKAN pemasukan/pengeluaran.\n' +
+        '   - Transfer antar dompet HANYA dibuat jika memenuhi salah satu syarat ini:\n' +
+        '     * User menyebut DUA dompet berbeda (asal DAN tujuan), misalnya bank & cash, bank & tunai, cash & ewallet, bca & gopay (contoh: "dari bank ke cash 200rb", "cash ke bank 100rb", "transfer dari bca ke gopay 100k", "pindahin 50rb dari cash ke bank"). Kata "transfer" TIDAK wajib ada.\n' +
+        '     * "setor tunai" / "setor cash" = transfer dari Cash ke Bank/E-walet. "tarik tunai" / "tarik cash" / "ambil tunai" / "tarik di ATM" = transfer dari Bank/E-walet ke Cash.\n' +
+        '   - Menyebut "bank" / "ewallet" / nama bank / nama e-wallet MERUJUK ke dompet Bank/E-walet (atau dompet bank yang paling cocok di daftar dompet). "cash" / "tunai" / "kontan" merujuk ke dompet Cash.\n' +
+        '   - Kata "transfer" SAJA TIDAK cukup. "transfer ke Nabila", "transfer ke Budi 100rb", "bayar listrik lewat bank", "kirim uang ke ibu" = ada pihak lain (orang/merchant) sebagai tujuan, jadi itu \"expense\" biasa (dompet asal = dompet yang disebut/default), BUKAN transfer antar dompet. JANGAN menebak/mengarang dompet tujuan.\n' +
+        '   - Jika memenuhi syarat transfer antar dompet:\n' +
+        '     * Set \"type\": \"transfer\"\n' +
+        '     * Set \"sourceWallet\": nama dompet asal persis sesuai daftar dompet (misal: \"Cash\" atau \"Bank/E-walet\")\n' +
+        '     * Set \"destWallet\": nama dompet tujuan persis sesuai daftar dompet\n' +
+        '     * Set \"amount\": nominal yang ditransfer\n' +
+        '     * Set \"category\": \"Transfer\"\n' +
+        '     * Set \"note\": \"Transfer Dari <asal> Ke <tujuan>\" (atau \"Setor Tunai\" / \"Tarik Tunai\")\n\n' +
         '6. BIAYA ADMIN:\n' +
         '   - Transaksi biaya admin (mis. \"biaya admin\", \"admin bank\", \"admin transfer\", \"admin top up\") adalah biaya non-tunai. Jika user TIDAK menyebut nama dompet/bank secara eksplisit, WAJIB isi field \"wallet\" dengan dompet bank/e-wallet dari daftar dompet (misal \"Bank/E-walet\"), BUKAN \"Cash\" dan BUKAN dompet utama jika dompet utama itu Cash. Kalau user menyebut dompet tertentu, ikuti yang disebut user.\n\n' +
         'Keluaran (Output) yang harus kamu berikan HANYA berupa array JSON berisi objek-objek transaksi tersebut.';
@@ -29148,6 +29238,7 @@ PERTANYAAN_USER:
       try {
         const rawItems = await txaiQuickParseWithGemini();
         const items = sanitizeAndMergeTxaiItems(rawItems, txaiQuickFiles.length > 0);
+        normalizeTxaiTransfers(items, (document.getElementById('txaiQuickText') || {}).value || '');
         const wallets = getWallets();
         const savedTxs = [];
         const draftTxs = [];
@@ -29177,11 +29268,6 @@ PERTANYAAN_USER:
               const primary = wallets.find(w => w.isPrimary) || wallets[0];
               srcId = primary ? primary.id : null;
             }
-            if (!dstId) {
-              const other = wallets.find(w => w.id !== srcId);
-              dstId = other ? other.id : null;
-            }
-
             if (srcId && dstId && srcId !== dstId && amount > 0) {
               addTransfer({
                 walletId: srcId,
