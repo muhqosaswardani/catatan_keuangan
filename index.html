@@ -9422,10 +9422,11 @@
     <div class="modal-overlay" id="modalTransfer">
       <div class="modal">
         <div class="modal-head">
-          <h3>Transfer Antar Dompet</h3><button class="modal-close"
+          <h3 id="trModalTitle">Transfer Antar Dompet</h3><button class="modal-close"
             onclick="closeModal('modalTransfer')">&times;</button>
         </div>
         <div class="modal-body">
+          <input type="hidden" id="trId">
           <div class="field">
             <label>Dari Dompet</label>
             <button type="button" class="picker-btn" id="trFromBtn" onclick="openTrFromPicker()">
@@ -9466,7 +9467,9 @@
               spellcheck="false"></textarea>
           </div>
           <div class="modal-actions">
-            <button class="btn btn-primary btn-block" onclick="submitTransfer()">Simpan Transfer</button>
+            <button class="btn btn-ghost" id="trDeleteBtn" style="display:none;"
+              onclick="deleteCurrentTransfer()">Hapus</button>
+            <button class="btn btn-primary btn-block" id="trSaveBtn" onclick="submitTransfer()">Simpan Transfer</button>
           </div>
         </div>
       </div>
@@ -13213,7 +13216,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.109)';
+      const version = ' (v3.6.110)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -19514,6 +19517,8 @@
           showToast('Transaksi tidak ditemukan. Mungkin sudah dihapus/kedaluwarsa, atau belum sinkron -- coba lagi sebentar.');
           return; // Jangan buka modal Edit yang kosong
         }
+        // Transfer antar dompet punya form edit sendiri (bukan Pengeluaran/Pemasukan)
+        if (tx.type === 'transfer') { openTransferEditModal(tx, opts); return; }
       }
 
       document.getElementById('txId').value = txId || '';
@@ -19958,11 +19963,61 @@
       trFromValue = primaryWallet ? primaryWallet.id : null;
       trToValue = (secondaryWallet && secondaryWallet.id !== trFromValue) ? secondaryWallet.id : (primaryWallet ? primaryWallet.id : null);
       updateTrLabels();
+      document.getElementById('trId').value = '';
+      document.getElementById('trModalTitle').textContent = 'Transfer Antar Dompet';
+      document.getElementById('trDeleteBtn').style.display = 'none';
+      document.getElementById('trSaveBtn').textContent = 'Simpan Transfer';
       document.getElementById('trAmount').value = '';
       document.getElementById('trDate').value = todayStr();
       document.getElementById('trNote').value = '';
       clearInvalid('modalTransfer');
       if (opts && opts.skipOpen) { openModalUI('modalTransfer'); } else { openModal('modalTransfer'); }
+    }
+
+    // Edit transaksi bertipe transfer: pakai form Transfer Antar Dompet (bukan form Pengeluaran/Pemasukan)
+    function openTransferEditModal(tx, opts) {
+      if (!tx) return;
+      trFromValue = tx.walletId || null;
+      trToValue = tx.toWalletId || null;
+      updateTrLabels();
+      document.getElementById('trId').value = tx.id;
+      document.getElementById('trModalTitle').textContent = 'Edit Transfer';
+      document.getElementById('trDeleteBtn').style.display = 'inline-flex';
+      document.getElementById('trSaveBtn').textContent = 'Simpan Perubahan';
+      document.getElementById('trAmount').value = tx.amount ? String(Math.round(tx.amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+      document.getElementById('trDate').value = tx.date || todayStr();
+      const noteEl = document.getElementById('trNote');
+      noteEl.value = tx.note || '';
+      clearInvalid('modalTransfer');
+      if (opts && opts.skipOpen) { openModalUI('modalTransfer'); } else { openModal('modalTransfer'); }
+      setTimeout(() => { try { autoResizeTextarea(noteEl); } catch (e) { } }, 50);
+    }
+
+    async function deleteCurrentTransfer() {
+      const id = document.getElementById('trId').value;
+      if (!id) return;
+      const confirmed = await showConfirmModal({
+        title: 'Hapus Transfer',
+        text: 'Hapus catatan transfer ini? Saldo kedua dompet akan disesuaikan kembali.',
+        actionText: 'Ya, Hapus'
+      });
+      if (!confirmed) return;
+      deleteTransaction(id);
+      closeModal('modalTransfer');
+      showToast('Transfer dihapus');
+      refreshAllViews();
+      refreshTxaiResultAfterTransferChange();
+    }
+
+    // Kalau transfer diedit/dihapus dari layar hasil Transaksi AI Cepat, render ulang kartu hasilnya
+    function refreshTxaiResultAfterTransferChange() {
+      try {
+        const resEl = document.getElementById('txaiQuickStepResult');
+        if (!resEl || resEl.style.display === 'none' || typeof renderTxaiQuickResult !== 'function') return;
+        const all = getTransactions();
+        const batch = all.filter(t => lastProcessedTxaiQuickTxs.includes(t.id));
+        renderTxaiQuickResult(batch.filter(t => !t.isDraft), batch.filter(t => t.isDraft));
+      } catch (e) { console.warn('refresh txai result err', e); }
     }
 
     function submitTransfer() {
@@ -19977,10 +20032,17 @@
       if (!(amount > 0)) { document.getElementById('trAmount').closest('.field').classList.add('invalid'); valid = false; }
       if (!valid) { showToast('Periksa kembali form transfer'); return; }
 
-      addTransfer({ walletId: from, toWalletId: to, amount, date, note });
-      showToast('Transfer berhasil disimpan');
+      const editId = document.getElementById('trId').value;
+      if (editId) {
+        editTransaction(editId, { type: 'transfer', category: 'Transfer', walletId: from, toWalletId: to, amount, date, note });
+        showToast('Transfer diperbarui');
+      } else {
+        addTransfer({ walletId: from, toWalletId: to, amount, date, note });
+        showToast('Transfer berhasil disimpan');
+      }
       closeModal('modalTransfer');
       refreshAllViews();
+      if (editId) refreshTxaiResultAfterTransferChange();
     }
 
     /* =========================================================
@@ -29484,6 +29546,7 @@ PERTANYAAN_USER:
       const txs = getTransactions();
       const tx = txs.find(t => t.id === id);
       if (!tx) return;
+      if (tx.type === 'transfer') { openTransferEditModal(tx); return; }
 
       document.getElementById('txaiEditId').value = id;
       document.getElementById('txaiEditTitle').textContent = tx.isDraft ? 'Lengkapi Transaksi' : 'Edit Transaksi';
