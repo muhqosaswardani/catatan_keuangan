@@ -146,7 +146,7 @@ const SUPABASE_URL = 'https://qdoduglbejcazjufvfkf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_QKdAJuIR4ue_tU4yQPvCmQ_3O1_0IGy';
 
 async function handleDeleteFromNotification(data) {
-  const { transaction_id: txId, user_id: userId } = data;
+  const { transaction_id: txId, user_id: userId, delete_sig: deleteSig } = data;
   if (!txId) return;
 
   try {
@@ -157,7 +157,7 @@ async function handleDeleteFromNotification(data) {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${SUPABASE_KEY}`
       },
-      body: JSON.stringify({ transaction_id: txId, user_id: userId })
+      body: JSON.stringify({ transaction_id: txId, user_id: userId, delete_sig: deleteSig })
     });
 
     const result = await res.json();

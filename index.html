@@ -11185,14 +11185,36 @@
     // Fungsi ini dipanggil setiap kali currentUserId di-set (login/daftar/restore sesi):
     // kalau user yang login SEKARANG beda dari user terakhir yang tercatat di device ini,
     // seluruh cache lokal langsung dibersihkan sebelum data akun baru di-render/sync.
+    // Bersihkan SEMUA cache lokal milik akun (bukan cuma LS_KEYS): riwayat chat, kunci Gemini, status trial,
+    // penanda sinkron, dsb. Dipakai saat logout & saat terdeteksi pergantian akun di perangkat yang sama.
+    // Flag migrasi (wallets_redesign_migrated, dst) sengaja TIDAK dihapus karena bukan data akun.
+    const LS_EXTRA_USER_KEYS = [
+      'catatan_keuangan_access_code', 'last_sync_at', 'last_reset_at', 'last_pushed_user_settings_hash',
+      'cek_wallet_scope', 'last_active_tab'
+    ];
+    function clearAllUserLocalData() {
+      try {
+        Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+        LS_EXTRA_USER_KEYS.forEach(k => localStorage.removeItem(k));
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith('fk_') || k.startsWith('kaslyai_user_') || k === 'kaslyai_trial_days_left')) toRemove.push(k);
+        }
+        toRemove.forEach(k => localStorage.removeItem(k));
+      } catch (e) { }
+      // Reset juga state di memori supaya akun baru tidak mewarisi data akun sebelumnya tanpa reload.
+      try { userKeys = []; } catch (e) { }
+      try { chatHistory = []; chatSession = null; } catch (e) { }
+    }
+
     function ensureLocalScopeForUser(userId) {
       if (!userId) return;
       let lastUserId = null;
       try { lastUserId = localStorage.getItem(LS_LAST_USER_ID); } catch (e) { }
       if (lastUserId && lastUserId !== userId) {
         console.warn('Deteksi pergantian akun di device ini — membersihkan cache lokal supaya data tidak campur.');
-        Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
-        localStorage.removeItem('catatan_keuangan_access_code');
+        clearAllUserLocalData();
       }
       try { localStorage.setItem(LS_LAST_USER_ID, userId); } catch (e) { }
     }
@@ -12757,8 +12779,7 @@
       }
 
       // Selalu bersihkan seluruh data lokal di device ini
-      Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
-      localStorage.removeItem('catatan_keuangan_access_code');
+      clearAllUserLocalData();
       localStorage.removeItem(LS_LAST_USER_ID);
       location.reload();
     }
@@ -13270,7 +13291,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.112)';
+      const version = ' (v3.6.113)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -28602,7 +28623,7 @@ PERTANYAAN_USER:
               await supabaseClient.auth.signOut();
               localStorage.removeItem('catatan_keuangan_access_code');
               localStorage.removeItem(LS_LAST_USER_ID);
-              Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+              clearAllUserLocalData();
 
               const authOb = document.getElementById('auth-onboarding');
               if (authOb) authOb.classList.add('open');

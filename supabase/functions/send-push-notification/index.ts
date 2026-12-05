@@ -28,6 +28,13 @@ interface SendPushBody {
   data?: Record<string, unknown>;
 }
 
+async function signDeleteAction(secret: string, txId: string, userId: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(`delete:${txId}:${userId}`));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 Deno.serve(async (req: Request) => {
   const requestOrigin = req.headers.get("origin") || "*";
   const corsHeaders = {
@@ -84,6 +91,24 @@ Deno.serve(async (req: Request) => {
     );
   }
 
+  // --- Autentikasi pemanggil ---
+  // Boleh: (a) panggilan internal antar-function dengan service_role key, atau
+  // (b) user yang sah (JWT valid) HANYA untuk user_id miliknya sendiri.
+  // Anon/publishable key saja TIDAK cukup.
+  const bearer = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  let authorized = false;
+  if (bearer && bearer === SUPABASE_SERVICE_ROLE_KEY) {
+    authorized = true;
+  } else if (bearer) {
+    try {
+      const { data: u, error: uErr } = await supabase.auth.getUser(bearer);
+      if (!uErr && u?.user && u.user.id === user_id) authorized = true;
+    } catch (_) { /* dianggap tidak sah */ }
+  }
+  if (!authorized) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+  }
+
   const { data: subs, error: fetchErr } = await supabase
     .from("push_subscriptions")
     .select("id, endpoint, p256dh, auth")
@@ -104,7 +129,14 @@ Deno.serve(async (req: Request) => {
     );
   }
 
-  const notificationPayload = JSON.stringify({ title, body, data: data ?? {} });
+  // Untuk aksi "Hapus" dari notifikasi (service worker tidak punya sesi login), sisipkan user_id +
+  // tanda tangan HMAC server-side supaya delete-transaction bisa memverifikasi bahwa aksi ini sah.
+  let outData: Record<string, unknown> = (data ?? {}) as Record<string, unknown>;
+  const txIdForSig = outData.transaction_id;
+  if (txIdForSig) {
+    outData = { ...outData, user_id, delete_sig: await signDeleteAction(SUPABASE_SERVICE_ROLE_KEY, String(txIdForSig), user_id) };
+  }
+  const notificationPayload = JSON.stringify({ title, body, data: outData });
 
   const results = await Promise.allSettled(
     subs.map((sub) =>

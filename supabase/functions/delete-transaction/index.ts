@@ -3,6 +3,20 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+async function signDeleteAction(secret: string, txId: string, userId: string): Promise<string> {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(`delete:${txId}:${userId}`));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 Deno.serve(async (req: Request) => {
   const requestOrigin = req.headers.get("origin") || "*";
   const corsHeaders = {
@@ -23,7 +37,7 @@ Deno.serve(async (req: Request) => {
     const supabase = createClient(supabaseUrl, serviceRoleKey);
 
     const body = await req.json();
-    const { transaction_id, user_id } = body || {};
+    const { transaction_id, user_id, delete_sig } = body || {};
 
     if (!transaction_id) {
       return new Response(JSON.stringify({ error: "transaction_id is required" }), {
@@ -32,10 +46,31 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // 1. Fetch data transaksi
-    let query = supabase.from("transactions").select("*").eq("id", transaction_id);
-    if (user_id) query = query.eq("user_id", user_id);
-    const { data: rows, error: fetchErr } = await query;
+    // --- Autentikasi: tentukan pemilik yang sah ---
+    // (a) service_role (internal), (b) JWT user yang sah -> pemilik = user itu, atau
+    // (c) tanda tangan HMAC dari send-push-notification (aksi "Hapus" di notifikasi, tanpa sesi login).
+    // Anon/publishable key saja TIDAK cukup.
+    const bearer = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+    let ownerId: string | null = null;
+    if (bearer && bearer === serviceRoleKey) {
+      ownerId = user_id || null;
+    } else if (bearer) {
+      try {
+        const { data: u, error: uErr } = await supabase.auth.getUser(bearer);
+        if (!uErr && u?.user) ownerId = u.user.id;
+      } catch (_) { /* lanjut ke cek tanda tangan */ }
+    }
+    if (!ownerId && user_id && delete_sig) {
+      const expected = await signDeleteAction(serviceRoleKey, String(transaction_id), String(user_id));
+      if (safeEqual(expected, String(delete_sig))) ownerId = String(user_id);
+    }
+    if (!ownerId) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+    }
+
+    // 1. Fetch data transaksi (hanya milik ownerId)
+    const { data: rows, error: fetchErr } = await supabase
+      .from("transactions").select("*").eq("id", transaction_id).eq("user_id", ownerId);
 
     if (fetchErr || !rows || rows.length === 0) {
       return new Response(JSON.stringify({ error: "Transaksi tidak ditemukan atau sudah terhapus" }), {
@@ -47,7 +82,7 @@ Deno.serve(async (req: Request) => {
     const tx = rows[0];
 
     // 2. Delete transaksi
-    const { error: delErr } = await supabase.from("transactions").delete().eq("id", transaction_id);
+    const { error: delErr } = await supabase.from("transactions").delete().eq("id", transaction_id).eq("user_id", ownerId);
     if (delErr) {
       return new Response(JSON.stringify({ error: delErr.message }), {
         status: 500,
@@ -81,7 +116,8 @@ Deno.serve(async (req: Request) => {
       await supabase
         .from("wallets")
         .update({ balance, updated_at: new Date().toISOString() })
-        .eq("id", tx.wallet_id);
+        .eq("id", tx.wallet_id)
+        .eq("user_id", ownerId);
     }
 
     return new Response(
