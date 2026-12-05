@@ -13291,7 +13291,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.113)';
+      const version = ' (v3.6.114)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -26790,7 +26790,23 @@ Keluarkan JSON dengan schema:
       const activeList = recurringList.filter(item => item && item.active !== false);
       if (activeList.length === 0) return null;
 
-      const cleanStr = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      // Samakan variasi penulisan/ucapan yang artinya sama (mis. "kosan"/"kos"/"kost") supaya
+      // "bayar kosan" tetap cocok dengan tagihan bernama "Bayar Kost".
+      const cleanStr = s => (s || '').toString().toLowerCase().replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\b(kosan|kosan|kos|kost|ngekos|ngekost|indekos|indekost|kosannya|kostnya)\b/g, 'kost')
+        .replace(/\s+/g, ' ').trim();
+      // Dua kata dianggap sama kalau identik atau hanya beda 1 huruf (typo/salah dengar suara), min. 5 huruf.
+      const lev1 = (a, b) => {
+        if (a === b) return true;
+        if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 5) return false;
+        let i = 0, j = 0, edits = 0;
+        while (i < a.length && j < b.length) {
+          if (a[i] === b[j]) { i++; j++; continue; }
+          if (++edits > 1) return false;
+          if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+        }
+        return edits + (a.length - i) + (b.length - j) <= 1;
+      };
       const rawText = cleanStr(textOrNote);
       if (!rawText) return null;
 
@@ -26834,7 +26850,7 @@ Keluarkan JSON dengan schema:
         if (targetTokens.length > 0 && refTokens.length > 0) {
           let matchedTokensCount = 0;
           for (const t of targetTokens) {
-            if (refTokens.includes(t)) {
+            if (refTokens.some(r => r === t || lev1(t, r))) {
               matchedTokensCount++;
             }
           }
@@ -29482,7 +29498,7 @@ PERTANYAAN_USER:
 
           // POIN 4: Deteksi Tagihan / Checklist
           const freeTextVal = (document.getElementById('txaiQuickText')?.value || '').trim();
-          const matchedRec = findMatchingRecurringItem(it.note || freeTextVal, type);
+          const matchedRec = findMatchingRecurringItem(it.note || freeTextVal, type) || (freeTextVal ? findMatchingRecurringItem(freeTextVal, type) : null);
           let matchedRecId = null;
           if (matchedRec) {
             matchedRecId = matchedRec.id;
