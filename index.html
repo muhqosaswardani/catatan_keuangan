@@ -4407,13 +4407,16 @@
       display: block !important;
       min-height: 0;
       max-width: none;
-      margin: 0;
-      padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+      margin: 0 !important;
+      padding: 0 16px calc(20px + env(safe-area-inset-bottom)) !important;
+      box-sizing: border-box;
     }
+    #modalTxaiQuick.txai-sheet-mode .modal-head.txai-only-sheet { margin: 0 -16px; }
     #modalTxaiQuick.txai-sheet-mode #txaiQuickStepInput,
     #modalTxaiQuick.txai-sheet-mode #txaiQuickStepLoading,
     #modalTxaiQuick.txai-sheet-mode #txaiQuickStepResult,
-    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepEdit { margin-left: 16px; margin-right: 16px; }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepEdit { margin-left: 0; margin-right: 0; }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepResult { padding-top: 4px; }
     #modalTxaiQuick.txai-sheet-mode #txaiQuickText { min-height: 130px !important; }
     #modalTxaiQuick.txai-sheet-mode .txai-btn-row {
       display: grid !important;
@@ -13267,7 +13270,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.111)';
+      const version = ' (v3.6.112)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
