@@ -4396,6 +4396,48 @@
       flex-direction: column;
     }
 
+    /* Mode popup (dibuka dari dalam aplikasi): tampilan bottom-sheet seperti "Transaksi via AI" lama,
+       tetapi fungsi/alurnya sama persis dengan Transaksi AI Cepat. */
+    #modalTxaiQuick .txai-only-sheet { display: none; }
+    #modalTxaiQuick.txai-sheet-mode .txai-only-full { display: none !important; }
+    #modalTxaiQuick.txai-sheet-mode label.txai-only-sheet { display: block; }
+    #modalTxaiQuick.txai-sheet-mode span.txai-only-sheet { display: inline; }
+    #modalTxaiQuick.txai-sheet-mode .modal-head.txai-only-sheet { display: flex; }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickBody {
+      display: block !important;
+      min-height: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0 0 calc(20px + env(safe-area-inset-bottom));
+    }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepInput,
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepLoading,
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepResult,
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickStepEdit { margin-left: 16px; margin-right: 16px; }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickText { min-height: 130px !important; }
+    #modalTxaiQuick.txai-sheet-mode .txai-btn-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px !important;
+      margin-bottom: 4px !important;
+    }
+    #modalTxaiQuick.txai-sheet-mode .txai-btn-row .btn {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px !important;
+      border: 1.5px dashed var(--line);
+      border-radius: var(--radius-m);
+      padding: 18px 8px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    #modalTxaiQuick.txai-sheet-mode .txai-btn-row .btn svg { width: 24px; height: 24px; display: block; }
+    #modalTxaiQuick.txai-sheet-mode #txaiQuickProcessBtn { margin-top: 16px; }
+
     #txaiQuickBody {
       display: flex !important;
       flex-direction: column !important;
@@ -10954,7 +10996,11 @@
     <div class="modal-overlay modal-fullscreen" id="modalTxaiQuick">
       <div class="modal">
         <div class="modal-body" id="txaiQuickBody">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-shrink:0;">
+          <div class="modal-head txai-only-sheet">
+            <h3>Transaksi via AI</h3><button type="button" class="modal-close" onclick="closeTxaiQuickSheet()"
+              aria-label="Tutup">&times;</button>
+          </div>
+          <div class="txai-only-full" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-shrink:0;">
             <button type="button" onclick="closeTxaiQuickScreen()" aria-label="Tutup"
               style="width:36px;height:36px;border-radius:50%;background:var(--surface-2);border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -10973,6 +11019,7 @@
           <!-- STEP: input -->
           <div id="txaiQuickStepInput">
             <div class="field">
+              <label class="txai-only-sheet">Teks Bebas (opsional)</label>
               <textarea id="txaiQuickText" rows="5" placeholder="Tulis transaksi di sini..."
                 style="min-height:160px;font-size:16px;" oninput="updateTxaiQuickProcessBtn()"></textarea>
             </div>
@@ -10982,11 +11029,15 @@
               onchange="handleTxaiQuickFiles(this.files)">
             <input type="file" id="txaiQuickCameraInput" accept="image/*" capture="environment" style="display:none;"
               onchange="handleTxaiQuickFiles(this.files)">
-            <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <input type="file" id="txaiQuickDocInput" accept="application/pdf,image/*" multiple style="display:none;"
+              onchange="handleTxaiQuickFiles(this.files)">
+            <div class="txai-btn-row" style="display:flex;gap:8px;margin-bottom:14px;">
               <button type="button" class="btn btn-secondary" style="flex:1;"
-                onclick="document.getElementById('txaiQuickFileInput').click()">Galeri</button>
+                onclick="document.getElementById('txaiQuickFileInput').click()"><svg class="txai-only-sheet" width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="8" cy="9" r="1.4" fill="currentColor" /></svg>Galeri</button>
               <button type="button" class="btn btn-secondary" style="flex:1;"
-                onclick="document.getElementById('txaiQuickCameraInput').click()">Kamera</button>
+                onclick="document.getElementById('txaiQuickCameraInput').click()"><svg class="txai-only-sheet" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="1.6" /></svg>Kamera</button>
+              <button type="button" class="btn btn-secondary txai-only-sheet" style="flex:1;"
+                onclick="document.getElementById('txaiQuickDocInput').click()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M9 13h6M9 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>File / PDF</button>
               <button type="button" class="btn btn-secondary" id="txaiQuickMicBtn"
                 style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;"
                 onclick="toggleTxaiQuickVoiceRecording()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -10996,12 +11047,12 @@
                     stroke-linejoin="round" />
                   <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" />
-                </svg> Rekam</button>
+                </svg> <span class="txai-only-full">Rekam</span><span class="txai-only-sheet">Rekam Suara</span></button>
             </div>
             <div id="txaiQuickMicHint"
               style="display:none;font-size:11.5px;color:var(--ink-soft);text-align:center;margin:-6px 0 10px;"></div>
             <button type="button" class="btn btn-primary btn-block" id="txaiQuickProcessBtn"
-              onclick="processTxaiQuick()" disabled>Proses dengan AI</button>
+              onclick="processTxaiQuick()" disabled><span class="txai-only-full">Proses dengan AI</span><span class="txai-only-sheet">Analisis dengan AI</span></button>
           </div>
 
           <!-- STEP: loading -->
@@ -13216,7 +13267,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.110)';
+      const version = ' (v3.6.111)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -15582,6 +15633,7 @@
       el.style.zIndex = '';
       openModalCount = Math.max(0, openModalCount - 1);
       if (openModalCount === 0) { document.body.classList.remove('modal-lock'); modalZCounter = 400; }
+      if (id === 'modalTxaiQuick') setTxaiQuickMode('full');
       if (id === 'modalTrialHabis') {
         if (currentTab === 'chat') {
           switchTab('beranda');
@@ -15846,7 +15898,7 @@
 
       if (isRealDrag) {
         if (dir === 'up') {
-          openAiScanModal();
+          openTxaiQuickSheet();
         } else {
           chooseAddTransaction();
         }
@@ -17623,8 +17675,9 @@
 
     function chooseAddAI() {
       closeModalUI('modalAddChoice');
-      openAiScanModal({ skipOpen: true });
-      navReplaceTop({ type: 'modal', id: 'modalAiScan' });
+      openTxaiQuickSheet({ skipOpen: true });
+      const quickEl = document.getElementById('modalTxaiQuick');
+      if (quickEl && quickEl.classList.contains('open')) navReplaceTop({ type: 'modal', id: 'modalTxaiQuick' });
     }
     function openAiScanModal(opts) {
       aiCaptureFiles = [];
@@ -29043,9 +29096,50 @@ PERTANYAAN_USER:
       const modal = document.getElementById('modalTxaiQuick');
       const isOpen = modal && modal.classList.contains('open');
       if (!isOpen || forceReset) {
+        if (!isOpen) setTxaiQuickMode('full');
         resetTxaiQuickScreen();
         openModal('modalTxaiQuick');
       }
+    }
+    // Ganti tampilan modalTxaiQuick: 'full' (layar penuh, dari pintasan) atau 'sheet' (popup dari dalam app).
+    function setTxaiQuickMode(mode) {
+      const modal = document.getElementById('modalTxaiQuick');
+      if (!modal) return;
+      const sheet = mode === 'sheet';
+      modal.classList.toggle('modal-fullscreen', !sheet);
+      modal.classList.toggle('txai-sheet-mode', sheet);
+      const ta = document.getElementById('txaiQuickText');
+      if (ta) ta.placeholder = sheet ? 'Tulis catatan transaksinya di sini' : 'Tulis transaksi di sini...';
+    }
+    // Dipanggil dari dalam app (FAB tarik ke atas, menu Tambah): tampilan popup, fungsi = Transaksi AI Cepat.
+    function openTxaiQuickSheet(opts) {
+      if (userTrialStatus === 'habis') {
+        openModal('modalTrialHabis');
+        return;
+      }
+      const modal = document.getElementById('modalTxaiQuick');
+      if (modal && modal.classList.contains('open')) return;
+      setTxaiQuickMode('sheet');
+      resetTxaiQuickScreen();
+      if (opts && opts.skipOpen) { openModalUI('modalTxaiQuick'); } else { openModal('modalTxaiQuick'); }
+    }
+    function closeTxaiQuickSheet() {
+      const editStep = document.getElementById('txaiQuickStepEdit');
+      if (editStep && editStep.style.display !== 'none') {
+        cancelTxaiQuickInlineEdit();
+        return;
+      }
+      if (txaiQuickMicRecording) stopTxaiQuickVoiceRecording();
+      const top = navStack[navStack.length - 1];
+      if (top && top.type === 'txai-step') {
+        // keluar dari langkah hasil dulu (popstate akan mereset layar), baru tutup popup
+        window.addEventListener('popstate', function () {
+          setTimeout(function () { closeModal('modalTxaiQuick'); }, 0);
+        }, { once: true });
+        history.back();
+        return;
+      }
+      closeModal('modalTxaiQuick');
     }
     function closeTxaiQuickScreen() {
       const editStep = document.getElementById('txaiQuickStepEdit');
@@ -29077,7 +29171,8 @@ PERTANYAAN_USER:
       document.getElementById('txaiQuickStepLoading').style.display = 'none';
       document.getElementById('txaiQuickStepResult').style.display = 'none';
       document.getElementById('txaiQuickStepEdit').style.display = 'none';
-      document.getElementById('txaiQuickErrorBox').style.display = 'none';
+      const errBox = document.getElementById('txaiQuickErrorBox');
+      if (errBox) errBox.style.display = 'none';
     }
     function handleTxaiQuickFiles(fileList) {
       const files = Array.from(fileList || []);
@@ -29161,7 +29256,7 @@ PERTANYAAN_USER:
       if (txaiQuickMicStream) { txaiQuickMicStream.getTracks().forEach(t => t.stop()); txaiQuickMicStream = null; }
       txaiQuickMicRecording = false;
       const btn = document.getElementById('txaiQuickMicBtn');
-      if (btn) { btn.classList.remove('recording'); btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Rekam'; }
+      if (btn) { btn.classList.remove('recording'); btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="txai-only-full">Rekam</span><span class="txai-only-sheet">Rekam Suara</span>'; }
     }
     function onTxaiQuickVoiceRecordingStopped() {
       const hint = document.getElementById('txaiQuickMicHint');
