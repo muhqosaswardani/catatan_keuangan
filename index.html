@@ -8263,7 +8263,7 @@
             </button>
             <div class="lap-period-dropdown" id="txPeriodDropdown">
               <button type="button" class="lap-period-btn" onclick="toggleTxPeriodDropdown(event)">
-                <span id="txPeriodBtnLabel">Mingguan</span>
+                <span id="txPeriodBtnLabel">Bulanan</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                   <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" />
@@ -8272,9 +8272,9 @@
               <div class="lap-period-menu" id="txPeriodMenu">
                 <button type="button" class="lap-period-menu-item" id="txPeriodItemDay"
                   onclick="setTxPeriodMode('day')">Harian</button>
-                <button type="button" class="lap-period-menu-item active" id="txPeriodItemWeek"
+                <button type="button" class="lap-period-menu-item" id="txPeriodItemWeek"
                   onclick="setTxPeriodMode('week')">Mingguan</button>
-                <button type="button" class="lap-period-menu-item" id="txPeriodItemMonth"
+                <button type="button" class="lap-period-menu-item active" id="txPeriodItemMonth"
                   onclick="setTxPeriodMode('month')">Bulanan</button>
                 <button type="button" class="lap-period-menu-item" id="txPeriodItemYear"
                   onclick="setTxPeriodMode('year')">Tahunan</button>
@@ -13291,7 +13291,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.114)';
+      const version = ' (v3.6.115)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -17153,7 +17153,7 @@
        RENDER: TRANSAKSI
        ========================================================= */
     let filterMonthValue = null, filterWalletValue = 'all', filterCategoryValue = 'all';
-    let txPeriodMode = 'week'; // default Mingguan. 'day' | 'week' | 'month' | 'year' — pola sama dengan laporanPeriodMode di tab Laporan
+    let txPeriodMode = 'month'; // default Bulanan. 'day' | 'week' | 'month' | 'year' — pola sama dengan laporanPeriodMode di tab Laporan
     let txWeekStart = null; // 'YYYY-MM-DD' (Senin), dipakai saat txPeriodMode === 'week'
     let filterDayValue = null; // 'YYYY-MM-DD', dipakai saat txPeriodMode === 'day'
     let filterYearValue = null; // 'YYYY', dipakai saat txPeriodMode === 'year'
@@ -17488,42 +17488,6 @@
           ? 'Tidak ada transaksi yang cocok dengan pencarian.'
           : (txViewFuture ? 'Belum ada transaksi yang dijadwalkan ke masa depan.' : 'Tidak ada transaksi pada filter ini.');
         wrap.innerHTML = banner + `<div class="empty-note">${msg}</div>`;
-        return;
-      }
-      const searching = txSearchOpen && txSearchQuery.trim();
-      if (!txViewFuture && !searching && txPeriodMode === 'year') {
-        wrap.innerHTML = banner + txRecapSectionsHtml(txs, t => t.date.slice(0, 7), k => monthLabel(k), true);
-        return;
-      }
-      if (!txViewFuture && !searching && txPeriodMode === 'month') {
-        const monthStart = filterMonthValue + '-01';
-        const monthEnd = filterMonthValue + '-' + pad(daysInMonth(+filterMonthValue.slice(0, 4), +filterMonthValue.slice(5, 7)));
-        wrap.innerHTML = banner + txRecapSectionsHtml(txs,
-          t => toDateStr(mondayOf(new Date(t.date + 'T00:00:00'))),
-          mon => {
-            const sun = new Date(mon + 'T00:00:00'); sun.setDate(sun.getDate() + 6);
-            const a = mon < monthStart ? monthStart : mon;
-            const b = toDateStr(sun) > monthEnd ? monthEnd : toDateStr(sun);
-            return txShortRangeLabel(a, b);
-          }, true);
-        return;
-      }
-      if (!txViewFuture && !searching && txPeriodMode === 'day') {
-        // Transaksi cuma nyimpen tanggal (tanpa jam). Waktu diambil dari updatedAt HANYA kalau
-        // tanggalnya sama dengan tanggal transaksi; selain itu masuk "Waktu tidak tercatat".
-        const slotOf = t => {
-          if (!t.updatedAt) return '9';
-          const d = new Date(t.updatedAt);
-          if (toDateStr(d) !== t.date) return '9';
-          const h = d.getHours();
-          return h < 11 ? '1' : h < 15 ? '2' : h < 18 ? '3' : '4';
-        };
-        const slotNames = { '1': 'Pagi (00.00–10.59)', '2': 'Siang (11.00–14.59)', '3': 'Sore (15.00–17.59)', '4': 'Malam (18.00–23.59)', '9': 'Waktu tidak tercatat' };
-        const slotGroups = {};
-        txs.forEach(t => { (slotGroups[slotOf(t)] = slotGroups[slotOf(t)] || []).push(t); });
-        wrap.innerHTML = banner + Object.keys(slotGroups).sort().map(k =>
-          `<div class="tx-day-group"><div class="tx-day-label">${slotNames[k]}</div>${slotGroups[k].map(t => txItemHtml(t)).join('')}</div>`
-        ).join('');
         return;
       }
       const groups = {};
