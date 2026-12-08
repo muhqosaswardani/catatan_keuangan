@@ -13359,7 +13359,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.116)';
+      const version = ' (v3.6.117)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -14862,9 +14862,32 @@
     function isTouchDevice() {
       return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
     }
-    function shouldShowKeypad() {
-      return window.innerWidth <= 600;
+    /* Keypad kustom tampil di layar sempit (HP) ATAU di perangkat yang input utamanya sentuhan
+       (iPad / tablet, walau layarnya lebar). PC/laptop (mouse = input utama) tetap pakai keyboard fisik,
+       termasuk laptop layar sentuh. */
+    function isTouchFirstDevice() {
+      try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; }
     }
+    function shouldShowKeypad() {
+      return window.innerWidth <= 600 || isTouchFirstDevice();
+    }
+
+    /* Keyboard fisik (mis. iPad + Magic Keyboard) saat keypad terbuka: angka, + - * /, titik, Backspace, Enter, Esc */
+    document.addEventListener('keydown', function (e) {
+      const kp = document.getElementById('modalKeypad');
+      if (!kp || !kp.classList.contains('open')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      let handled = true;
+      if (/^[0-9]$/.test(k)) keypadPress(k);
+      else if (k === '+' || k === '-' || k === '*' || k === '/') keypadPress(k);
+      else if (k === '.' || k === ',') keypadPress('.');
+      else if (k === 'Backspace') keypadPress('back');
+      else if (k === 'Enter') keypadPress('next');
+      else if (k === 'Escape') closeModal('modalKeypad');
+      else handled = false;
+      if (handled) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
 
     function setupAmountKeypadAutoTrigger() {
       document.querySelectorAll('.amount-input input').forEach(input => {
