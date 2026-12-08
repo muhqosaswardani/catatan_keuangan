@@ -3699,6 +3699,43 @@
       overscroll-behavior: none;
     }
 
+    /* ===== Pemilih rentang tanggal (kalender) ===== */
+    .rp-sheet-head { display: flex; gap: 10px; margin-bottom: 14px; }
+    .rp-chip { flex: 1; border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 12px; background: var(--surface); transition: border-color .2s, background .2s; }
+    .rp-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+    .rp-chip small { display: block; font-size: 10.5px; letter-spacing: .06em; color: var(--ink-soft); font-weight: 700; }
+    .rp-chip b { display: block; font-size: 14px; margin-top: 2px; color: var(--ink); }
+    .rp-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .rp-nav button { width: 36px; height: 36px; border-radius: 12px; border: none; background: var(--surface-2); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .rp-nav button:active { transform: scale(.92); }
+    .rp-month { font-weight: 700; font-size: 15px; }
+    .rp-dow, .rp-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .rp-dow span { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-soft); padding: 6px 0; }
+    .rp-dow span:nth-child(n+6) { color: var(--info); }
+    .rp-gridwrap { overflow: hidden; }
+    .rp-grid.slide-next { animation: rpSlideNext .26s ease; }
+    .rp-grid.slide-prev { animation: rpSlidePrev .26s ease; }
+    @keyframes rpSlideNext { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes rpSlidePrev { from { transform: translateX(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .rp-day { position: relative; height: 44px; border: none; background: none; padding: 0; font-family: inherit; cursor: pointer; color: var(--ink); font-size: 14.5px; font-weight: 600; -webkit-tap-highlight-color: transparent; }
+    .rp-band { position: absolute; top: 5px; bottom: 5px; left: 0; right: 0; background: var(--accent-soft); opacity: 0; transform: scaleX(.6); transition: opacity .18s ease, transform .22s ease; }
+    .rp-day.in .rp-band { opacity: 1; transform: none; }
+    .rp-day.start .rp-band { left: 50%; }
+    .rp-day.end .rp-band { right: 50%; }
+    .rp-day.single .rp-band { display: none; }
+    .rp-day.in.rowstart .rp-band { border-radius: 999px 0 0 999px; }
+    .rp-day.in.rowend .rp-band { border-radius: 0 999px 999px 0; }
+    .rp-day.in.rowstart.rowend .rp-band { border-radius: 999px; }
+    .rp-num { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0 auto; border-radius: 50%; transition: background .2s, color .2s; }
+    .rp-day.wk .rp-num { color: var(--info); }
+    .rp-day.today .rp-num { box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .rp-day.start .rp-num, .rp-day.end .rp-num { background: var(--accent); color: #fff; box-shadow: none; }
+    .rp-day.pop .rp-num { animation: rpPop .3s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes rpPop { from { transform: scale(.7); } to { transform: scale(1); } }
+    .rp-summary { text-align: center; font-size: 12.5px; color: var(--ink-soft); margin: 10px 0 14px; min-height: 18px; }
+    .rp-actions { display: flex; gap: 10px; }
+    .rp-actions .btn { flex: 1; }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -8278,6 +8315,8 @@
                   onclick="setTxPeriodMode('month')">Bulanan</button>
                 <button type="button" class="lap-period-menu-item" id="txPeriodItemYear"
                   onclick="setTxPeriodMode('year')">Tahunan</button>
+                <button type="button" class="lap-period-menu-item" id="txPeriodItemRange"
+                  onclick="setTxPeriodMode('range')">Rentang</button>
               </div>
             </div>
           </div>
@@ -8291,7 +8330,7 @@
                 stroke-linejoin="round" />
             </svg>
           </button>
-          <div class="month-nav-label" id="filterMonthLabel">—</div>
+          <div class="month-nav-label" id="filterMonthLabel" onclick="rangeLabelTap('tx')">—</div>
           <button type="button" class="month-nav-arrow" id="txNextMonthBtn" onclick="txShiftPeriod(1)"
             aria-label="Periode berikutnya">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -8728,6 +8767,8 @@
                     onclick="setLaporanPeriodMode('month')">Bulanan</button>
                   <button type="button" class="lap-period-pill-btn" id="lapPeriodItemYear"
                     onclick="setLaporanPeriodMode('year')">Tahunan</button>
+                  <button type="button" class="lap-period-pill-btn" id="lapPeriodItemRange"
+                    style="grid-column: 1 / -1;" onclick="setLaporanPeriodMode('range')">Rentang Tanggal</button>
                 </div>
                 <div class="lap-filter-divider"></div>
                 <div class="lap-filter-section-title">DOMPET</div>
@@ -8748,7 +8789,7 @@
                   stroke-linejoin="round" />
               </svg>
             </button>
-            <div class="month-nav-label" id="laporanMonthLabel">—</div>
+            <div class="month-nav-label" id="laporanMonthLabel" onclick="rangeLabelTap('lap')">—</div>
             <button type="button" class="month-nav-arrow" id="laporanNextBtn" onclick="laporanShiftPeriod(1)"
               aria-label="Periode berikutnya">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -9321,6 +9362,33 @@
           <button class="btn btn-ghost btn-block" style="margin-bottom:10px;" onclick="chooseAddQuickTx()">Transaksi
             Cepat</button>
           <button class="btn btn-ghost btn-block" onclick="chooseAddTransfer()">Transfer Antar Dompet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL: PILIH RENTANG TANGGAL ============ -->
+    <div class="modal-overlay" id="modalRangePicker">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Pilih Rentang Tanggal</h3><button class="modal-close" onclick="closeModal('modalRangePicker')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="rp-sheet-head">
+            <div class="rp-chip active" id="rpChipFrom"><small>DARI</small><b id="rpFromText">—</b></div>
+            <div class="rp-chip" id="rpChipTo"><small>SAMPAI</small><b id="rpToText">—</b></div>
+          </div>
+          <div class="rp-nav">
+            <button type="button" onclick="rpShiftMonth(-1)" aria-label="Bulan sebelumnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <div class="rp-month" id="rpMonthLabel">—</div>
+            <button type="button" onclick="rpShiftMonth(1)" aria-label="Bulan berikutnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </div>
+          <div class="rp-dow"><span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span><span>MIN</span></div>
+          <div class="rp-gridwrap"><div class="rp-grid" id="rpGrid"></div></div>
+          <div class="rp-summary" id="rpSummary"></div>
+          <div class="rp-actions">
+            <button type="button" class="btn btn-ghost" onclick="closeModal('modalRangePicker')">Batal</button>
+            <button type="button" class="btn btn-primary" id="rpApplyBtn" onclick="rpApply()">Terapkan</button>
+          </div>
         </div>
       </div>
     </div>
@@ -13291,7 +13359,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.115)';
+      const version = ' (v3.6.116)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -16501,6 +16569,8 @@
         filterDayValue = laporanDay || todayStr();
       } else if (mode === 'week') {
         txWeekStart = laporanWeekStart || toDateStr(mondayOf(new Date()));
+      } else if (mode === 'range') {
+        txRangeStart = laporanRangeStart; txRangeEnd = laporanRangeEnd;
       } else if (mode === 'year') {
         filterYearValue = laporanYear || String(new Date().getFullYear());
       } else {
@@ -16548,6 +16618,7 @@
     let laporanWeekStart = null; // 'YYYY-MM-DD' (Senin)
     let laporanDay = null; // 'YYYY-MM-DD'
     let laporanYear = null; // 'YYYY'
+    let laporanRangeStart = null, laporanRangeEnd = null; // 'YYYY-MM-DD', mode 'range' (rentang bebas dari kalender)
     let laporanWalletIds = null;
 
     function getLaporanWallets() {
@@ -16608,6 +16679,7 @@
       if (elWeek) elWeek.classList.toggle('active', mode === 'week');
       if (elMonth) elMonth.classList.toggle('active', mode === 'month');
       if (elYear) elYear.classList.toggle('active', mode === 'year');
+      const elRange = document.getElementById('lapPeriodItemRange'); if (elRange) elRange.classList.toggle('active', mode === 'range');
     }
 
     function toggleLaporanWallet(walletId, isChecked) {
@@ -16651,8 +16723,9 @@
       document.getElementById('txPeriodDropdown').classList.remove('open');
     }
 
-    function setLaporanPeriodMode(mode) {
-      if (laporanPeriodMode === mode) return;
+    function setLaporanPeriodMode(mode, force) {
+      if (mode === 'range' && !force) { closeLaporanFilterDropdown(); openRangePicker('lap'); return; }
+      if (laporanPeriodMode === mode && !force) return;
       laporanPeriodMode = mode;
       const elDay = document.getElementById('lapPeriodItemDay');
       const elWeek = document.getElementById('lapPeriodItemWeek');
@@ -16662,9 +16735,10 @@
       if (elWeek) elWeek.classList.toggle('active', mode === 'week');
       if (elMonth) elMonth.classList.toggle('active', mode === 'month');
       if (elYear) elYear.classList.toggle('active', mode === 'year');
-      const labels = { day: 'Harian', week: 'Mingguan', month: 'Bulanan', year: 'Tahunan' };
+      const elRange = document.getElementById('lapPeriodItemRange'); if (elRange) elRange.classList.toggle('active', mode === 'range');
+      const labels = { day: 'Harian', week: 'Mingguan', month: 'Bulanan', year: 'Tahunan', range: 'Rentang' };
       document.getElementById('laporanTitle').textContent = 'Laporan ' + labels[mode];
-      const saldoNoun = { day: 'Hari', week: 'Minggu', month: 'Bulan', year: 'Tahun' }[mode];
+      const saldoNoun = { day: 'Hari', week: 'Minggu', month: 'Bulan', year: 'Tahun', range: 'Periode' }[mode];
       document.getElementById('lapSaldoAwalLabel').textContent = 'Saldo Awal ' + saldoNoun;
       document.getElementById('lapSaldoAkhirLabel').textContent = 'Saldo Akhir ' + saldoNoun;
       if (mode === 'day' && !laporanDay) {
@@ -16703,13 +16777,22 @@
       renderLaporan();
     }
 
+    function laporanShiftRange(delta) {
+      if (!laporanRangeStart) return;
+      const span = daysBetweenStr(laporanRangeStart, laporanRangeEnd) + 1;
+      laporanRangeStart = addDaysStr(laporanRangeStart, delta * span);
+      laporanRangeEnd = addDaysStr(laporanRangeEnd, delta * span);
+      renderLaporan();
+    }
+
     function laporanShiftYear(delta) {
       laporanYear = String(Number(laporanYear) + delta);
       renderLaporan();
     }
 
     function laporanShiftPeriod(delta) {
-      if (laporanPeriodMode === 'day') laporanShiftDay(delta);
+      if (laporanPeriodMode === 'range') laporanShiftRange(delta);
+      else if (laporanPeriodMode === 'day') laporanShiftDay(delta);
       else if (laporanPeriodMode === 'week') laporanShiftWeek(delta);
       else if (laporanPeriodMode === 'year') laporanShiftYear(delta);
       else laporanShiftMonth(delta);
@@ -16784,10 +16867,13 @@
       renderLapRafId = requestAnimationFrame(() => {
         renderLapRafId = null;
         updateLaporanWalletUI();
-        if (laporanPeriodMode === 'day') renderLaporanDay();
+        if (laporanPeriodMode === 'range') renderLaporanRange();
+        else if (laporanPeriodMode === 'day') renderLaporanDay();
         else if (laporanPeriodMode === 'week') renderLaporanWeek();
         else if (laporanPeriodMode === 'year') renderLaporanYear();
         else renderLaporanMonth();
+        const lapLbl = document.getElementById('laporanMonthLabel');
+        if (lapLbl) lapLbl.style.cursor = (laporanPeriodMode === 'range') ? 'pointer' : '';
 
         const lapHint = document.getElementById('lapSearchHint');
         if (lapHint) {
@@ -16796,7 +16882,8 @@
             const q = lapSearchQuery.trim();
             const words = normalizeSearchText(q).split(/\s+/).filter(Boolean);
             let periodTx;
-            if (laporanPeriodMode === 'day') periodTx = getTransactions().filter(t => t.date === laporanDay && selectedWalletIds.includes(t.walletId));
+            if (laporanPeriodMode === 'range') periodTx = getTransactions().filter(t => t.date >= laporanRangeStart && t.date <= laporanRangeEnd && selectedWalletIds.includes(t.walletId));
+            else if (laporanPeriodMode === 'day') periodTx = getTransactions().filter(t => t.date === laporanDay && selectedWalletIds.includes(t.walletId));
             else if (laporanPeriodMode === 'week') {
               const weekEndDate = new Date(laporanWeekStart + 'T00:00:00'); weekEndDate.setDate(weekEndDate.getDate() + 6);
               const weekEnd = toDateStr(weekEndDate);
@@ -16912,6 +16999,54 @@
       weekTx.filter(t => t.type === 'expense' && !t.excludeFromReport).forEach(t => { byCatExp[t.category] = (byCatExp[t.category] || 0) + t.amount; });
       const byCatInc = {};
       weekTx.filter(t => t.type === 'income' && !t.excludeFromReport).forEach(t => { byCatInc[t.category] = (byCatInc[t.category] || 0) + t.amount; });
+
+      renderDonut('lapPieChart', 'lapPieEmpty', 'lapPieExpenseLegend', byCatExp, expense, { drilldown: true, legendStyle: 'card', centerLabelId: 'lapPieExpenseCenter', catType: 'expense' });
+      renderDonut('lapPieChartIncome', 'lapPieIncomeEmpty', 'lapPieIncomeLegend', byCatInc, income, { drilldown: true, legendStyle: 'card', centerLabelId: 'lapPieIncomeCenter', catType: 'income' });
+    }
+
+    function renderLaporanRange() {
+      if (!laporanRangeStart || !laporanRangeEnd) {
+        const now = new Date();
+        laporanRangeStart = toDateStr(new Date(now.getFullYear(), now.getMonth(), 1));
+        laporanRangeEnd = toDateStr(new Date(now.getFullYear(), now.getMonth() + 1, 0));
+      }
+      const rs = laporanRangeStart, re = laporanRangeEnd;
+      document.getElementById('laporanMonthLabel').textContent = rangeLabelText(rs, re);
+      document.getElementById('laporanNextBtn').disabled = false;
+
+      const selectedWalletIds = getLaporanWallets();
+      const allTx = getTransactions();
+      let rangeTx = allTx.filter(t => t.date >= rs && t.date <= re && selectedWalletIds.includes(t.walletId));
+      if (lapSearchOpen && lapSearchQuery.trim()) rangeTx = applySearchFilter(rangeTx, lapSearchQuery);
+      const income = rangeTx.filter(t => t.type === 'income' && !t.excludeFromReport).reduce((s, t) => s + t.amount, 0);
+      const expense = rangeTx.filter(t => t.type === 'expense' && !t.excludeFromReport).reduce((s, t) => s + t.amount, 0);
+      document.getElementById('lapIncome').textContent = formatRupiah(income);
+      document.getElementById('lapExpense').textContent = formatRupiah(expense);
+      document.getElementById('lapNet').textContent = formatRupiah(income - expense);
+
+      const span = daysBetweenStr(rs, re) + 1;
+      const prevEnd = addDaysStr(rs, -1);
+      const prevStart = addDaysStr(rs, -span);
+      const prevTx = allTx.filter(t => t.date >= prevStart && t.date <= prevEnd && selectedWalletIds.includes(t.walletId));
+      const prevIncome = prevTx.filter(t => t.type === 'income' && !t.excludeFromReport).reduce((s, t) => s + t.amount, 0);
+      const prevExpense = prevTx.filter(t => t.type === 'expense' && !t.excludeFromReport).reduce((s, t) => s + t.amount, 0);
+      document.getElementById('lapCmpIncome').innerHTML = compareBadgeHtml(income, prevIncome) + ' <span style="font-size:10.5px;color:var(--ink-soft);">vs periode lalu</span>';
+      document.getElementById('lapCmpExpense').innerHTML = compareBadgeHtml(expense, prevExpense) + ' <span style="font-size:10.5px;color:var(--ink-soft);">vs periode lalu</span>';
+
+      const barTotal = income + expense;
+      const expPct = barTotal > 0 ? (expense / barTotal) * 100 : 50;
+      document.getElementById('lapCmpBarExpense').style.width = expPct + '%';
+      document.getElementById('lapCmpBarIncome').style.width = (100 - expPct) + '%';
+
+      const { saldoAkhir } = computeRangeBalances(re, selectedWalletIds);
+      document.getElementById('lapSaldoAkhir').textContent = formatRupiah(saldoAkhir);
+      const { saldoAkhir: saldoAwalReal } = computeRangeBalances(prevEnd, selectedWalletIds);
+      document.getElementById('lapSaldoAwal').textContent = formatRupiah(saldoAwalReal);
+
+      const byCatExp = {};
+      rangeTx.filter(t => t.type === 'expense' && !t.excludeFromReport).forEach(t => { byCatExp[t.category] = (byCatExp[t.category] || 0) + t.amount; });
+      const byCatInc = {};
+      rangeTx.filter(t => t.type === 'income' && !t.excludeFromReport).forEach(t => { byCatInc[t.category] = (byCatInc[t.category] || 0) + t.amount; });
 
       renderDonut('lapPieChart', 'lapPieEmpty', 'lapPieExpenseLegend', byCatExp, expense, { drilldown: true, legendStyle: 'card', centerLabelId: 'lapPieExpenseCenter', catType: 'expense' });
       renderDonut('lapPieChartIncome', 'lapPieIncomeEmpty', 'lapPieIncomeLegend', byCatInc, income, { drilldown: true, legendStyle: 'card', centerLabelId: 'lapPieIncomeCenter', catType: 'income' });
@@ -17157,6 +17292,7 @@
     let txWeekStart = null; // 'YYYY-MM-DD' (Senin), dipakai saat txPeriodMode === 'week'
     let filterDayValue = null; // 'YYYY-MM-DD', dipakai saat txPeriodMode === 'day'
     let filterYearValue = null; // 'YYYY', dipakai saat txPeriodMode === 'year'
+    let txRangeStart = null, txRangeEnd = null; // 'YYYY-MM-DD', dipakai saat txPeriodMode === 'range'
     let txViewFuture = false; // true = lagi nampilin tab "Masa Depan" (transaksi yg tanggalnya belum tiba)
 
     function syncTxPeriodUI(mode) {
@@ -17164,14 +17300,16 @@
       document.getElementById('txPeriodItemWeek').classList.toggle('active', mode === 'week');
       document.getElementById('txPeriodItemMonth').classList.toggle('active', mode === 'month');
       document.getElementById('txPeriodItemYear').classList.toggle('active', mode === 'year');
-      const labels = { day: 'Harian', week: 'Mingguan', month: 'Bulanan', year: 'Tahunan' };
+      const eRg = document.getElementById('txPeriodItemRange'); if (eRg) eRg.classList.toggle('active', mode === 'range');
+      const labels = { day: 'Harian', week: 'Mingguan', month: 'Bulanan', year: 'Tahunan', range: 'Rentang' };
       document.getElementById('txPeriodBtnLabel').textContent = labels[mode];
     }
 
-    function setTxPeriodMode(mode) {
+    function setTxPeriodMode(mode, force) {
+      if (mode === 'range' && !force) { closeTxPeriodDropdown(); openRangePicker('tx'); return; }
       const cameFromFuture = txViewFuture;
       txViewFuture = false;
-      if (txPeriodMode === mode) {
+      if (txPeriodMode === mode && !force) {
         closeTxPeriodDropdown();
         if (cameFromFuture) renderTransactions();
         return;
@@ -17191,6 +17329,14 @@
         filterYearValue = String(new Date().getFullYear());
       }
       closeTxPeriodDropdown();
+      renderTransactions();
+    }
+
+    function txShiftRange(delta) {
+      if (!txRangeStart) return;
+      const span = daysBetweenStr(txRangeStart, txRangeEnd) + 1;
+      txRangeStart = addDaysStr(txRangeStart, delta * span);
+      txRangeEnd = addDaysStr(txRangeEnd, delta * span);
       renderTransactions();
     }
 
@@ -17224,6 +17370,7 @@
     }
     function txIsAtPresentPeriod() {
       const cur = currentMonthStr();
+      if (txPeriodMode === 'range') return false;
       if (txPeriodMode === 'day') return !filterDayValue || filterDayValue >= todayStr();
       if (txPeriodMode === 'week') {
         const currentWeekStart = toDateStr(mondayOf(new Date()));
@@ -17244,7 +17391,8 @@
         renderTransactions();
         return;
       }
-      if (txPeriodMode === 'day') txShiftDay(delta);
+      if (txPeriodMode === 'range') txShiftRange(delta);
+      else if (txPeriodMode === 'day') txShiftDay(delta);
       else if (txPeriodMode === 'week') txShiftWeek(delta);
       else if (txPeriodMode === 'year') txShiftYear(delta);
       else txShiftMonth(delta);
@@ -17259,6 +17407,10 @@
       } else if (txPeriodMode === 'day') {
         if (!filterDayValue) filterDayValue = todayStr();
         document.getElementById('filterMonthLabel').textContent = dateOnlyLabel(filterDayValue);
+        if (nextBtn) nextBtn.disabled = false;
+      } else if (txPeriodMode === 'range') {
+        if (!txRangeStart) { txRangeStart = txRangeEnd = todayStr(); }
+        document.getElementById('filterMonthLabel').textContent = rangeLabelText(txRangeStart, txRangeEnd);
         if (nextBtn) nextBtn.disabled = false;
       } else if (txPeriodMode === 'week') {
         if (!txWeekStart) txWeekStart = toDateStr(mondayOf(new Date()));
@@ -17279,6 +17431,7 @@
       document.getElementById('filterWalletLabel').textContent = walletLabel;
 
       document.getElementById('filterCategoryLabel').textContent = filterCategoryValue === 'all' ? 'Semua Kategori' : filterCategoryValue;
+      document.getElementById('filterMonthLabel').style.cursor = (txPeriodMode === 'range' && !txViewFuture) ? 'pointer' : '';
     }
 
     function openFilterWalletPicker() {
@@ -17460,6 +17613,8 @@
         const weekEndDate = new Date(weekStart + 'T00:00:00'); weekEndDate.setDate(weekEndDate.getDate() + 6);
         const weekEnd = toDateStr(weekEndDate);
         txs = getTransactions().filter(t => t.date >= weekStart && t.date <= weekEnd && t.date <= today);
+      } else if (txPeriodMode === 'range') {
+        txs = getTransactions().filter(t => t.date >= txRangeStart && t.date <= txRangeEnd && t.date <= today);
       } else if (txPeriodMode === 'year') {
         const year = filterYearValue;
         txs = getTransactions().filter(t => t.date.slice(0, 4) === year && t.date <= today);
@@ -17497,6 +17652,102 @@
         const items = groups[date].map(t => txItemHtml(t)).join('');
         return `<div class="tx-day-group"><div class="tx-day-label">${dateOnlyLabel(date)}</div>${items}</div>`;
       }).join('');
+    }
+
+    /* =========================================================
+       PEMILIH RENTANG TANGGAL (kalender) — dipakai Laporan & Transaksi
+       ========================================================= */
+    let rpCtx = 'lap', rpStart = null, rpEnd = null, rpY = 0, rpM = 0;
+    const RP_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const RP_MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    function addDaysStr(s, n) { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return toDateStr(d); }
+    function daysBetweenStr(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+    function rpShortDate(s) { const d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + RP_MON_SHORT[d.getMonth()] + ' ' + d.getFullYear(); }
+    function rangeLabelText(a, b) {
+      const da = new Date(a + 'T00:00:00'), db = new Date(b + 'T00:00:00');
+      if (a === b) return rpShortDate(a);
+      if (da.getFullYear() === db.getFullYear() && da.getMonth() === db.getMonth()) return da.getDate() + ' - ' + db.getDate() + ' ' + RP_MON_SHORT[db.getMonth()] + ' ' + db.getFullYear();
+      if (da.getFullYear() === db.getFullYear()) return da.getDate() + ' ' + RP_MON_SHORT[da.getMonth()] + ' - ' + db.getDate() + ' ' + RP_MON_SHORT[db.getMonth()] + ' ' + db.getFullYear();
+      return rpShortDate(a) + ' - ' + rpShortDate(b);
+    }
+    function rangeLabelTap(ctx) {
+      if (ctx === 'lap' ? laporanPeriodMode === 'range' : (txPeriodMode === 'range' && !txViewFuture)) openRangePicker(ctx);
+    }
+    function openRangePicker(ctx) {
+      rpCtx = ctx;
+      rpStart = (ctx === 'lap' ? laporanRangeStart : txRangeStart) || null;
+      rpEnd = (ctx === 'lap' ? laporanRangeEnd : txRangeEnd) || null;
+      const base = rpStart || todayStr();
+      rpY = +base.slice(0, 4); rpM = +base.slice(5, 7) - 1;
+      rpRenderGrid(0);
+      openModal('modalRangePicker');
+    }
+    function rpRenderGrid(dir) {
+      const grid = document.getElementById('rpGrid');
+      const offset = (new Date(rpY, rpM, 1).getDay() + 6) % 7; // Senin = kolom 0
+      const days = new Date(rpY, rpM + 1, 0).getDate();
+      const today = todayStr();
+      let html = '';
+      for (let i = 0; i < offset; i++) html += '<span></span>';
+      for (let d = 1; d <= days; d++) {
+        const ds = rpY + '-' + pad(rpM + 1) + '-' + pad(d);
+        const col = (offset + d - 1) % 7;
+        const cls = ['rp-day'];
+        if (col >= 5) cls.push('wk');
+        if (col === 0 || d === 1) cls.push('rowstart');
+        if (col === 6 || d === days) cls.push('rowend');
+        if (ds === today) cls.push('today');
+        html += '<button type="button" class="' + cls.join(' ') + '" data-d="' + ds + '" onclick="rpPick(\'' + ds + '\')"><span class="rp-band"></span><span class="rp-num">' + d + '</span></button>';
+      }
+      grid.innerHTML = html;
+      document.getElementById('rpMonthLabel').textContent = RP_MONTHS[rpM] + ' ' + rpY;
+      grid.classList.remove('slide-next', 'slide-prev');
+      if (dir) { void grid.offsetWidth; grid.classList.add(dir > 0 ? 'slide-next' : 'slide-prev'); }
+      rpPaint(null);
+    }
+    function rpShiftMonth(delta) {
+      rpM += delta;
+      if (rpM < 0) { rpM = 11; rpY--; } else if (rpM > 11) { rpM = 0; rpY++; }
+      rpRenderGrid(delta);
+    }
+    function rpPick(ds) {
+      if (!rpStart || rpEnd) { rpStart = ds; rpEnd = null; }
+      else if (ds < rpStart) { rpEnd = rpStart; rpStart = ds; }
+      else { rpEnd = ds; }
+      rpPaint(ds);
+    }
+    function rpPaint(popDate) {
+      const lo = rpStart, hi = rpEnd;
+      document.querySelectorAll('#rpGrid .rp-day').forEach(el => {
+        const ds = el.dataset.d;
+        const inR = !!lo && !!hi && ds >= lo && ds <= hi;
+        el.classList.toggle('in', inR);
+        el.classList.toggle('start', ds === lo);
+        el.classList.toggle('end', !!hi && hi !== lo && ds === hi);
+        el.classList.toggle('single', inR && lo === hi);
+        // sapuan animasi: sorotan melebar berurutan dari tanggal awal
+        el.querySelector('.rp-band').style.transitionDelay = inR ? (Math.min(daysBetweenStr(lo, ds), 24) * 16) + 'ms' : '0ms';
+        if (popDate && ds === popDate) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+      });
+      document.getElementById('rpFromText').textContent = lo ? rpShortDate(lo) : '—';
+      document.getElementById('rpToText').textContent = hi ? rpShortDate(hi) : (lo ? 'Pilih tanggal' : '—');
+      document.getElementById('rpChipFrom').classList.toggle('active', !lo || !!hi);
+      document.getElementById('rpChipTo').classList.toggle('active', !!lo && !hi);
+      document.getElementById('rpSummary').textContent = (lo && hi) ? ((daysBetweenStr(lo, hi) + 1) + ' hari dipilih') : (lo ? 'Ketuk tanggal akhir' : 'Ketuk tanggal awal');
+      document.getElementById('rpApplyBtn').disabled = !lo;
+    }
+    function rpApply() {
+      if (!rpStart) return;
+      const s = rpStart, e = rpEnd || rpStart;
+      closeModal('modalRangePicker');
+      if (rpCtx === 'lap') {
+        laporanRangeStart = s; laporanRangeEnd = e;
+        setLaporanPeriodMode('range', true);
+      } else {
+        txRangeStart = s; txRangeEnd = e;
+        setTxPeriodMode('range', true);
+      }
     }
 
     function txShortRangeLabel(a, b) {
