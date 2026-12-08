@@ -14438,7 +14438,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.120)';
+      const version = ' (v3.6.121)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -16314,11 +16314,31 @@
       return false;
     }
 
+    /* Semua input nominal memakai keyboard ANGKA bawaan HP.
+       type="tel" + inputmode="numeric" dipakai bersama: inputmode saja tidak dihormati di sebagian
+       WebView/versi Android (muncul keyboard huruf), sedangkan type="tel" selalu memunculkan pad angka.
+       Nilai tetap teks berformat ribuan (100.000) karena type="number" akan menolak titik. */
+    const NUMERIC_INPUT_SELECTOR = '.amount-input input, input[oninput*="formatThousandInput"], input[inputmode="decimal"], input[inputmode="numeric"]';
+    function applyNumericKeyboard(el) {
+      if (!el || el.tagName !== 'INPUT') return;
+      if (el.hasAttribute('readonly')) el.removeAttribute('readonly');
+      if (el.type !== 'tel') el.setAttribute('type', 'tel');
+      el.setAttribute('inputmode', 'numeric');
+      el.setAttribute('pattern', '[0-9.]*');
+      el.setAttribute('enterkeyhint', 'done');
+    }
     function setupAmountKeypadAutoTrigger() {
-      // Custom keypad dinonaktifkan: pastikan seluruh input nominal dapat langsung diketik dengan keyboard sistem.
-      document.querySelectorAll('.amount-input input').forEach(input => {
-        if (input.hasAttribute('readonly')) input.removeAttribute('readonly');
+      document.querySelectorAll(NUMERIC_INPUT_SELECTOR).forEach(applyNumericKeyboard);
+      if (window._numKbObserver) return;
+      /* Input nominal yang dibuat dinamis (popup, daftar, dll.) ikut diperbaiki otomatis */
+      window._numKbObserver = new MutationObserver(muts => {
+        muts.forEach(m => m.addedNodes.forEach(n => {
+          if (n.nodeType !== 1) return;
+          if (n.matches && n.matches(NUMERIC_INPUT_SELECTOR)) applyNumericKeyboard(n);
+          if (n.querySelectorAll) n.querySelectorAll(NUMERIC_INPUT_SELECTOR).forEach(applyNumericKeyboard);
+        }));
       });
+      window._numKbObserver.observe(document.body, { childList: true, subtree: true });
     }
 
     // When keypad closes, remove readonly so PC keyboard works on next interaction
