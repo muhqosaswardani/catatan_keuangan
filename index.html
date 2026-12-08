@@ -7470,7 +7470,1026 @@
         opacity: 1;
       }
     }
+
+    /* =========================================================
+       THEME SYSTEM — SCOPED OVERRIDES (DEFAULT LIGHT UNTOUCHED)
+       ========================================================= */
+    .pastel-hero-mascot {
+      display: none;
+    }
+
+    /* --- Modal Tema Selector UI (dipakai di semua tema) --- */
+    .tema-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 4px 0 8px;
+    }
+
+    .tema-default-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tema-pastel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tema-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: var(--ink);
+      transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .tema-card:active {
+      transform: scale(.97);
+    }
+
+    .tema-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .tema-preview {
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid rgba(0, 0, 0, .06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tema-preview.is-pastel {
+      border-style: dashed;
+      border-width: 1.5px;
+    }
+
+    .tema-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tema-preview-pill {
+      height: 10px;
+      width: 44px;
+      border-radius: 99px;
+    }
+
+    .tema-preview-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tema-preview-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .tema-preview-card {
+      border-radius: 7px;
+      padding: 6px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tema-preview-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tema-preview-bars i {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+    }
+
+    .tema-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tema-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .tema-desc {
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .tema-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tema-card.active .tema-check {
+      display: inline-flex;
+    }
+
+    /* =========================================================
+       1. TEMA DEFAULT GELAP (default-dark)
+       ========================================================= */
+    html[data-theme="default-dark"] {
+      --bg: #0C1312;
+      --surface: #15201E;
+      --surface-2: #1E2D2A;
+      --surface-3: #273936;
+      --surface-hover: #243532;
+      --card: #15201E;
+      --card-alt: #1E2D2A;
+      --ink: #ECF3F1;
+      --ink-soft: #9BB0AC;
+      --text-muted: #9BB0AC;
+      --line: #283B37;
+      --border: #283B37;
+      --accent: #14B8A6;
+      --accent-dark: #0D9488;
+      --accent-soft: #133A36;
+      --accent-tint: #133A36;
+      --income: #34D399;
+      --income-soft: #11362B;
+      --expense: #FB7185;
+      --expense-soft: #3D1A23;
+      --transfer: #FBBF24;
+      --transfer-soft: #382B14;
+      --warn: #FBBF24;
+      --warn-soft: #382B14;
+      --info: #60A5FA;
+      --info-dark: #93C5FD;
+      --info-soft: #172B47;
+      --wa: #16A34A;
+      --wa-dark: #15803D;
+      --shadow: 0 2px 6px rgba(0, 0, 0, .38), 0 10px 26px -10px rgba(0, 0, 0, .58);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, .35);
+      --shadow-l: 0 6px 20px rgba(0, 0, 0, .5);
+      color-scheme: dark;
+    }
+
+    html[data-theme="default-dark"] body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    html[data-theme="default-dark"] .hero {
+      background: linear-gradient(135deg, #0F766E 0%, #093D38 100%);
+    }
+
+    html[data-theme="default-dark"] .promo-hero {
+      background: linear-gradient(135deg, #0F766E 0%, #093D38 100%);
+    }
+
+    html[data-theme="default-dark"] .stat.net .v {
+      color: var(--accent);
+    }
+
+    html[data-theme="default-dark"] .side-nav .nav-item.active {
+      color: var(--accent);
+    }
+
+    html[data-theme="default-dark"] .modal-overlay {
+      background: rgba(4, 9, 8, .72);
+    }
+
+    html[data-theme="default-dark"] .modal {
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+    }
+
+    html[data-theme="default-dark"] #modalKeypad .modal {
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, .5);
+    }
+
+    html[data-theme="default-dark"] #keypadDisplayBox {
+      border-color: var(--line) !important;
+    }
+
+    html[data-theme="default-dark"] #keypadDisplayBox > span {
+      color: var(--accent) !important;
+    }
+
+    html[data-theme="default-dark"] .toast {
+      background: #1E2D2A;
+      color: #ECF3F1;
+      border: 1px solid #354E49;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    }
+
+    html[data-theme="default-dark"] .budget-alert-row span {
+      color: var(--warn);
+    }
+
+    html[data-theme="default-dark"] .budget-alert-row.ok span {
+      color: var(--income);
+    }
+
+    html[data-theme="default-dark"] .insight-inline-error,
+    html[data-theme="default-dark"] .insight-inline-error a,
+    html[data-theme="default-dark"] .insight-empty-error p,
+    html[data-theme="default-dark"] #aiScanErrorMsg,
+    html[data-theme="default-dark"] #ccaErrorMsg {
+      color: var(--expense) !important;
+    }
+
+    html[data-theme="default-dark"] #confirmModalIcon[data-danger="1"] {
+      background: var(--expense-soft) !important;
+      color: var(--expense) !important;
+    }
+
+    html[data-theme="default-dark"] .ai-choice-btn svg [stroke="#5B6A68"] {
+      stroke: var(--ink-soft);
+    }
+
+    html[data-theme="default-dark"] .ai-choice-btn svg [fill="#5B6A68"] {
+      fill: var(--ink-soft);
+    }
+
+    html[data-theme="default-dark"] .scan-badge {
+      background: var(--surface);
+    }
+
+    html[data-theme="default-dark"] .scan-tr-swap,
+    html[data-theme="default-dark"] .tr-swap-btn {
+      border-color: var(--line);
+    }
+
+    html[data-theme="default-dark"] .fab-drag-hint .fdh-arrow {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    html[data-theme="default-dark"] .legend-card-item,
+    html[data-theme="default-dark"] .reco-card,
+    html[data-theme="default-dark"] .wallet-manage-row,
+    html[data-theme="default-dark"] .apikey-row,
+    html[data-theme="default-dark"] .settings-row-card {
+      border-color: var(--line);
+    }
+
+    html[data-theme="default-dark"] .color-swatch {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .18) inset;
+    }
+
+    html[data-theme="default-dark"] .switch-ios-slider:before {
+      background-color: #ECF3F1;
+    }
+
+    html[data-theme="default-dark"] .chat-messages {
+      background-color: #0E1715;
+      background-image: radial-gradient(#1E2D2A 1px, transparent 1px);
+    }
+
+    html[data-theme="default-dark"] .chat-bubble.user {
+      background: #13423D;
+      color: var(--ink);
+    }
+
+    html[data-theme="default-dark"] .chat-bubble.bot {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    html[data-theme="default-dark"] .chat-bubble.user .chat-bubble-quote {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    html[data-theme="default-dark"] .chat-bubble.user .chat-audio-time {
+      color: var(--ink-soft);
+    }
+
+    html[data-theme="default-dark"] .chat-audio-progress,
+    html[data-theme="default-dark"] .chat-vn-preview-seek {
+      background: linear-gradient(to right, var(--accent) var(--prog, 0%), rgba(255, 255, 255, .2) var(--prog, 0%));
+    }
+
+    html[data-theme="default-dark"] .chat-bubble.user .chat-audio-progress {
+      background: linear-gradient(to right, var(--accent) var(--prog, 0%), rgba(255, 255, 255, .24) var(--prog, 0%));
+    }
+
+    html[data-theme="default-dark"] .chat-vn-review-pill {
+      border-color: var(--line);
+    }
+
+    html[data-theme="default-dark"] .browser-mock-bar {
+      background: var(--surface-2);
+    }
+
+    html[data-theme="default-dark"] .browser-mock-bar .dot {
+      background: var(--line);
+    }
+
+    html[data-theme="default-dark"] .browser-mock-bar .url {
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+
+    html[data-theme="default-dark"] #settTrialBadge,
+    html[data-theme="default-dark"] .trial-chip.active,
+    html[data-theme="default-dark"] .daily-allowance,
+    html[data-theme="default-dark"] .aikey-guide-link .ic {
+      color: var(--accent) !important;
+    }
+
+    html[data-theme="default-dark"] button {
+      color: inherit;
+    }
+
+    html[data-theme="default-dark"] .btn-primary,
+    html[data-theme="default-dark"] .keypad-next,
+    html[data-theme="default-dark"] .chat-btn-action,
+    html[data-theme="default-dark"] .chat-audio-play-btn,
+    html[data-theme="default-dark"] .chat-vn-preview-play-btn,
+    html[data-theme="default-dark"] .lap-subtab-btn.active,
+    html[data-theme="default-dark"] .lap-period-pill-btn.active,
+    html[data-theme="default-dark"] .lap-period-menu-item.active,
+    html[data-theme="default-dark"] .lap-search-toggle-btn.active,
+    html[data-theme="default-dark"] .quick-chip.active,
+    html[data-theme="default-dark"] .chip.selected,
+    html[data-theme="default-dark"] .rp-day.start .rp-num,
+    html[data-theme="default-dark"] .rp-day.end .rp-num {
+      color: #fff;
+    }
+
+    html[data-theme="default-dark"] #modalPromptInstallApp [style*="border:2px solid #fff"] {
+      border-color: var(--line) !important;
+    }
+
+    /* =========================================================
+       2. TEMA PASTEL LUCU — SHARED STRUCTURE (ala Tabungan Nikah.html)
+       ========================================================= */
+    html[data-theme^="pastel-"] {
+      --radius-l: 22px;
+      --radius-m: 18px;
+      --radius-s: 14px;
+      --border: var(--line);
+      --accent-tint: var(--accent-soft);
+      --card: var(--surface);
+      --card-alt: var(--surface-2);
+      --text-muted: var(--ink-soft);
+      --shadow: 0 4px 14px -6px rgba(91, 74, 94, .12);
+      --shadow-sm: 0 2px 8px -3px rgba(91, 74, 94, .10);
+      --shadow-l: 0 8px 24px -8px rgba(91, 74, 94, .20);
+      color-scheme: light;
+    }
+
+    html[data-theme^="pastel-"] body {
+      font-family: 'Fredoka', "Trebuchet MS", system-ui, -apple-system, sans-serif !important;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    html[data-theme^="pastel-"] h1,
+    html[data-theme^="pastel-"] h2,
+    html[data-theme^="pastel-"] h3,
+    html[data-theme^="pastel-"] .num,
+    html[data-theme^="pastel-"] .month-nav-label,
+    html[data-theme^="pastel-"] .keypad-key {
+      font-family: 'Fredoka', "Trebuchet MS", system-ui, sans-serif !important;
+    }
+
+    html[data-theme^="pastel-"] .pastel-hero-mascot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html[data-theme^="pastel-"] .pastel-hero-mascot svg {
+        animation: pastelFloat 2.4s ease-in-out infinite;
+      }
+      @keyframes pastelFloat {
+        50% { transform: translateY(-4px); }
+      }
+    }
+
+    /* Pastel Bento Hero (mirip kartu utama Tabungan Nikah.html) */
+    html[data-theme^="pastel-"] .hero {
+      background: var(--pastel-hero-bg, var(--accent-soft));
+      border: 2px dashed var(--line);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    html[data-theme^="pastel-"] .hero::after {
+      background: radial-gradient(circle, rgba(255, 255, 255, .35), transparent 70%);
+    }
+
+    html[data-theme^="pastel-"] .hero .label,
+    html[data-theme^="pastel-"] .hero .amount,
+    html[data-theme^="pastel-"] .hero #heroTotalLabelSub {
+      color: var(--ink) !important;
+    }
+
+    html[data-theme^="pastel-"] .hero-gear-btn {
+      background: var(--surface);
+      border: 1.5px dashed var(--line);
+      color: var(--ink);
+      border-radius: 12px;
+    }
+
+    html[data-theme^="pastel-"] .hero-gear-btn:hover,
+    html[data-theme^="pastel-"] .hero-gear-btn:active {
+      background: var(--surface-2);
+    }
+
+    html[data-theme^="pastel-"] .hero .sub-wallet {
+      background: var(--surface);
+      border: 1.5px dashed var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+    }
+
+    html[data-theme^="pastel-"] .hero .sub-wallet .goal-bar-track {
+      background: var(--surface-2);
+    }
+
+    html[data-theme^="pastel-"] .hero .sub-wallet .goal-bar-fill {
+      background: var(--accent);
+    }
+
+    html[data-theme^="pastel-"] #heroExpandBtn {
+      color: var(--ink) !important;
+      background: var(--surface) !important;
+      border: 1.5px dashed var(--line) !important;
+    }
+
+    /* Kartu & Komponen Dashed Pastel */
+    html[data-theme^="pastel-"] .card,
+    html[data-theme^="pastel-"] .donut-card,
+    html[data-theme^="pastel-"] .chart-wrap,
+    html[data-theme^="pastel-"] .month-nav,
+    html[data-theme^="pastel-"] .budget-gauge-card,
+    html[data-theme^="pastel-"] .budget-item,
+    html[data-theme^="pastel-"] .tx-item,
+    html[data-theme^="pastel-"] .tx-recap-row,
+    html[data-theme^="pastel-"] .settings-row-card,
+    html[data-theme^="pastel-"] .wallet-manage-row,
+    html[data-theme^="pastel-"] .insight-card,
+    html[data-theme^="pastel-"] .cat-manage-row,
+    html[data-theme^="pastel-"] .legend-card-item,
+    html[data-theme^="pastel-"] .reco-card,
+    html[data-theme^="pastel-"] .qs-btn,
+    html[data-theme^="pastel-"] .hero-wallet-check-item,
+    html[data-theme^="pastel-"] .apikey-row,
+    html[data-theme^="pastel-"] .txai-tx-card,
+    html[data-theme^="pastel-"] .cca-item-card,
+    html[data-theme^="pastel-"] .scan-row,
+    html[data-theme^="pastel-"] .cc-item-row,
+    html[data-theme^="pastel-"] .aikey-opt,
+    html[data-theme^="pastel-"] .aikey-guide-link,
+    html[data-theme^="pastel-"] .wallet-field,
+    html[data-theme^="pastel-"] .lap-search-bar {
+      border: 2px dashed var(--line);
+      border-radius: var(--radius-m);
+    }
+
+    html[data-theme^="pastel-"] .stat {
+      border: 2px dashed var(--line);
+      border-radius: var(--radius-m);
+    }
+
+    html[data-theme^="pastel-"] .stat.income {
+      background: var(--income-soft);
+    }
+
+    html[data-theme^="pastel-"] .stat.expense {
+      background: var(--expense-soft);
+    }
+
+    html[data-theme^="pastel-"] .stat.net {
+      background: var(--pastel-net-bg, var(--surface));
+    }
+
+    html[data-theme^="pastel-"] .stat.net .v {
+      color: var(--accent-dark);
+    }
+
+    /* Input, Select, Picker, Button */
+    html[data-theme^="pastel-"] .field input,
+    html[data-theme^="pastel-"] .field select,
+    html[data-theme^="pastel-"] .field textarea,
+    html[data-theme^="pastel-"] .picker-btn,
+    html[data-theme^="pastel-"] .cat-add-row input,
+    html[data-theme^="pastel-"] .cat-add-row textarea,
+    html[data-theme^="pastel-"] .apikey-add-row input,
+    html[data-theme^="pastel-"] .scan-fields input,
+    html[data-theme^="pastel-"] .scan-fields select,
+    html[data-theme^="pastel-"] .scan-fields textarea {
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    html[data-theme^="pastel-"] .btn {
+      border-radius: 14px;
+    }
+
+    html[data-theme^="pastel-"] .period-toggle,
+    html[data-theme^="pastel-"] .type-toggle,
+    html[data-theme^="pastel-"] .lap-subtabs {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--line);
+      border-radius: 14px;
+    }
+
+    html[data-theme^="pastel-"] .period-toggle button.active,
+    html[data-theme^="pastel-"] .type-toggle button.active,
+    html[data-theme^="pastel-"] .lap-subtab-btn.active {
+      border-radius: 11px;
+    }
+
+    /* Nav & FAB */
+    html[data-theme^="pastel-"] .bottom-nav {
+      background: var(--surface);
+      border-top: 2px dashed var(--line);
+      padding-left: 6px;
+      padding-right: 6px;
+      gap: 4px;
+    }
+
+    html[data-theme^="pastel-"] .bottom-nav .nav-item {
+      border-radius: 14px;
+      margin: 4px 0;
+      padding: 7px 2px 6px;
+    }
+
+    html[data-theme^="pastel-"] .bottom-nav .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    html[data-theme^="pastel-"] .side-nav {
+      border-right: 2px dashed var(--line);
+      background: var(--surface);
+    }
+
+    html[data-theme^="pastel-"] .side-nav .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    html[data-theme^="pastel-"] .fab {
+      border: 2.5px solid var(--surface);
+      box-shadow: 0 8px 20px -4px rgba(91, 74, 94, .28);
+    }
+
+    /* Modals & Popups */
+    html[data-theme^="pastel-"] .modal-overlay {
+      background: rgba(91, 74, 94, .36);
+    }
+
+    html[data-theme^="pastel-"] .modal {
+      background: var(--surface);
+      border: 2px dashed var(--line);
+      border-radius: 24px 24px 0 0;
+    }
+
+    html[data-theme^="pastel-"] .modal-overlay.modal-center .modal {
+      border-radius: 24px;
+    }
+
+    @media (min-width: 900px) {
+      html[data-theme^="pastel-"] .modal {
+        border-radius: 24px;
+      }
+    }
+
+    html[data-theme^="pastel-"] .modal-head {
+      border-bottom: 1.5px dashed var(--line);
+    }
+
+    html[data-theme^="pastel-"] .modal-overlay.modal-fullscreen .modal {
+      border: none;
+      border-radius: 0;
+    }
+
+    html[data-theme^="pastel-"] #modalKeypad .modal {
+      border-radius: 22px 22px 0 0;
+      border-bottom: none;
+    }
+
+    html[data-theme^="pastel-"] .lap-filter-menu,
+    html[data-theme^="pastel-"] .lap-period-menu {
+      border: 2px dashed var(--line);
+      border-radius: 18px;
+    }
+
+    html[data-theme^="pastel-"] .chat-attach-panel {
+      border: 2px dashed var(--line);
+      border-bottom: none;
+    }
+
+    html[data-theme^="pastel-"] .toast {
+      background: var(--pastel-toast-bg, #fff2bd);
+      color: var(--ink);
+      border: 2px dashed var(--line);
+      box-shadow: 0 6px 18px rgba(91, 74, 94, .18);
+    }
+
+    html[data-theme^="pastel-"] .settings-row-card .sr-icon {
+      background: var(--accent-soft);
+      border-radius: 11px;
+    }
+
+    html[data-theme^="pastel-"] .settings-row-card.danger .sr-icon {
+      background: var(--expense-soft);
+    }
+
+    html[data-theme^="pastel-"] .cat-icon-box {
+      border-radius: 11px !important;
+    }
+
+    html[data-theme^="pastel-"] .budget-alert-row span {
+      color: var(--warn);
+    }
+
+    html[data-theme^="pastel-"] .budget-alert-row.ok span {
+      color: var(--income);
+    }
+
+    html[data-theme^="pastel-"] #confirmModalIcon[data-danger="1"] {
+      background: var(--expense-soft) !important;
+      color: var(--expense) !important;
+    }
+
+    html[data-theme^="pastel-"] .ai-choice-btn svg [stroke="#5B6A68"] {
+      stroke: var(--ink-soft);
+    }
+
+    html[data-theme^="pastel-"] .ai-choice-btn svg [fill="#5B6A68"] {
+      fill: var(--ink-soft);
+    }
+
+    html[data-theme^="pastel-"] .scan-badge {
+      background: var(--surface);
+    }
+
+    html[data-theme^="pastel-"] .scan-tr-swap,
+    html[data-theme^="pastel-"] .tr-swap-btn {
+      border-color: var(--line);
+    }
+
+    /* Chat Pastel styling */
+    html[data-theme^="pastel-"] .chat-messages {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--line) 1.4px, transparent 1.4px);
+    }
+
+    html[data-theme^="pastel-"] .chat-bubble.user {
+      background: var(--accent-soft);
+      border: 1.5px dashed var(--line);
+    }
+
+    html[data-theme^="pastel-"] .chat-bubble.bot {
+      background: var(--surface);
+      border: 1.5px dashed var(--line);
+    }
+
+    html[data-theme^="pastel-"] .chat-field-wrap {
+      border: 2px solid var(--line);
+    }
+
+    html[data-theme^="pastel-"] .promo-hero {
+      background: var(--pastel-hero-bg, var(--accent-soft));
+      border: 2px dashed var(--line);
+      color: var(--ink);
+    }
+
+    /* --- Palette 1: Pastel Nikah (Terang — persis Tabungan Nikah.html) --- */
+    html[data-theme="pastel-nikah"] {
+      --bg: #fff3f8;
+      --surface: #ffffff;
+      --surface-2: #ffe8f1;
+      --surface-3: #ffd9e8;
+      --surface-hover: #fff0f6;
+      --ink: #5b4a5e;
+      --ink-soft: #9a8a9d;
+      --line: #f5deea;
+      --accent: #ff7eb3;
+      --accent-dark: #e65c97;
+      --accent-soft: #ffd1e3;
+      --income: #3fae82;
+      --income-soft: #cdf4e0;
+      --expense: #e5668a;
+      --expense-soft: #ffdcc9;
+      --transfer: #7e63a8;
+      --transfer-soft: #e3d9ff;
+      --warn: #b58319;
+      --warn-soft: #fff2bd;
+      --info: #4b8bd4;
+      --info-dark: #356fb3;
+      --info-soft: #d3e9ff;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #e3d9ff;
+      --pastel-net-bg: #d3e9ff;
+      --pastel-toast-bg: #fff2bd;
+    }
+
+    /* --- Palette 2: Pastel Nikah (Gelap — persis Tabungan Nikah.html dark) --- */
+    html[data-theme="pastel-nikah-dark"] {
+      --bg: #2a2230;
+      --surface: #382e40;
+      --surface-2: #453850;
+      --surface-3: #52435e;
+      --surface-hover: #4b3d57;
+      --ink: #f7ebf3;
+      --ink-soft: #bba9bf;
+      --line: #4b3d55;
+      --accent: #e8669c;
+      --accent-dark: #d14d84;
+      --accent-soft: #6e3f56;
+      --income: #6fdcae;
+      --income-soft: #2f5646;
+      --expense: #ff8aa9;
+      --expense-soft: #6b4838;
+      --transfer: #c4b5fd;
+      --transfer-soft: #4c4170;
+      --warn: #fde073;
+      --warn-soft: #64572a;
+      --info: #8ec5ff;
+      --info-dark: #b3d8ff;
+      --info-soft: #37506b;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #4c4170;
+      --pastel-net-bg: #37506b;
+      --pastel-toast-bg: #4c4170;
+      --shadow: 0 4px 16px -4px rgba(0, 0, 0, .42);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+      --shadow-l: 0 8px 24px rgba(0, 0, 0, .55);
+      color-scheme: dark;
+    }
+
+    html[data-theme="pastel-nikah-dark"] .modal-overlay {
+      background: rgba(18, 12, 22, .72);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .insight-inline-error,
+    html[data-theme="pastel-nikah-dark"] .insight-inline-error a,
+    html[data-theme="pastel-nikah-dark"] .insight-empty-error p,
+    html[data-theme="pastel-nikah-dark"] #aiScanErrorMsg,
+    html[data-theme="pastel-nikah-dark"] #ccaErrorMsg {
+      color: var(--expense) !important;
+    }
+
+    html[data-theme="pastel-nikah-dark"] .chat-bubble.user .chat-bubble-quote {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .chat-bubble.user .chat-audio-time {
+      color: var(--ink-soft);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .chat-audio-progress,
+    html[data-theme="pastel-nikah-dark"] .chat-vn-preview-seek,
+    html[data-theme="pastel-nikah-dark"] .chat-bubble.user .chat-audio-progress {
+      background: linear-gradient(to right, var(--accent) var(--prog, 0%), rgba(255, 255, 255, .22) var(--prog, 0%));
+    }
+
+    html[data-theme="pastel-nikah-dark"] .browser-mock-bar {
+      background: var(--surface-2);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .browser-mock-bar .dot {
+      background: var(--line);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .browser-mock-bar .url {
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .fab-drag-hint .fdh-arrow {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1.5px dashed var(--line);
+    }
+
+    html[data-theme="pastel-nikah-dark"] .color-swatch {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .18) inset;
+    }
+
+    html[data-theme="pastel-nikah-dark"] .switch-ios-slider:before {
+      background-color: #f7ebf3;
+    }
+
+    html[data-theme="pastel-nikah-dark"] #settTrialBadge,
+    html[data-theme="pastel-nikah-dark"] .trial-chip.active,
+    html[data-theme="pastel-nikah-dark"] .daily-allowance,
+    html[data-theme="pastel-nikah-dark"] .aikey-guide-link .ic,
+    html[data-theme="pastel-nikah-dark"] .side-nav .nav-item.active,
+    html[data-theme="pastel-nikah-dark"] .bottom-nav .nav-item.active {
+      color: var(--accent) !important;
+    }
+
+    html[data-theme="pastel-nikah-dark"] button {
+      color: inherit;
+    }
+
+    html[data-theme="pastel-nikah-dark"] .btn-primary,
+    html[data-theme="pastel-nikah-dark"] .keypad-next,
+    html[data-theme="pastel-nikah-dark"] .chat-btn-action,
+    html[data-theme="pastel-nikah-dark"] .chat-audio-play-btn,
+    html[data-theme="pastel-nikah-dark"] .chat-vn-preview-play-btn,
+    html[data-theme="pastel-nikah-dark"] .lap-subtab-btn.active,
+    html[data-theme="pastel-nikah-dark"] .lap-period-pill-btn.active,
+    html[data-theme="pastel-nikah-dark"] .lap-period-menu-item.active,
+    html[data-theme="pastel-nikah-dark"] .lap-search-toggle-btn.active,
+    html[data-theme="pastel-nikah-dark"] .quick-chip.active,
+    html[data-theme="pastel-nikah-dark"] .chip.selected,
+    html[data-theme="pastel-nikah-dark"] .rp-day.start .rp-num,
+    html[data-theme="pastel-nikah-dark"] .rp-day.end .rp-num {
+      color: #fff;
+    }
+
+    /* --- Palette 3: Pastel Matcha Latte --- */
+    html[data-theme="pastel-matcha"] {
+      --bg: #f2faf4;
+      --surface: #ffffff;
+      --surface-2: #e3f4e8;
+      --surface-3: #d2edd9;
+      --surface-hover: #edf8f0;
+      --ink: #3b5245;
+      --ink-soft: #759182;
+      --line: #cbe8d6;
+      --accent: #52b886;
+      --accent-dark: #389969;
+      --accent-soft: #cdf4e0;
+      --income: #2e996d;
+      --income-soft: #d5f5e3;
+      --expense: #e06881;
+      --expense-soft: #ffe0e6;
+      --transfer: #7682c4;
+      --transfer-soft: #e4e8ff;
+      --warn: #b5871e;
+      --warn-soft: #fff3c4;
+      --info: #4b92cc;
+      --info-dark: #3372a8;
+      --info-soft: #d8ecff;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #cdf4e0;
+      --pastel-net-bg: #fff3c4;
+      --pastel-toast-bg: #fff3c4;
+    }
+
+    /* --- Palette 4: Pastel Lavender Dream --- */
+    html[data-theme="pastel-lavender"] {
+      --bg: #f6f2ff;
+      --surface: #ffffff;
+      --surface-2: #ece4ff;
+      --surface-3: #dfd3ff;
+      --surface-hover: #f3eeff;
+      --ink: #4a4063;
+      --ink-soft: #887da6;
+      --line: #dfd4fa;
+      --accent: #9b7bf7;
+      --accent-dark: #7c59de;
+      --accent-soft: #e3d9ff;
+      --income: #3ca882;
+      --income-soft: #d3f5e6;
+      --expense: #e0638c;
+      --expense-soft: #ffdbe8;
+      --transfer: #7a6bc4;
+      --transfer-soft: #e8e2ff;
+      --warn: #b8851d;
+      --warn-soft: #fff2bd;
+      --info: #568fe6;
+      --info-dark: #3b6fc2;
+      --info-soft: #d9ebff;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #e3d9ff;
+      --pastel-net-bg: #ffd1e3;
+      --pastel-toast-bg: #fff2bd;
+    }
+
+    /* --- Palette 5: Pastel Sky Cloud --- */
+    html[data-theme="pastel-sky"] {
+      --bg: #eff7ff;
+      --surface: #ffffff;
+      --surface-2: #e0effe;
+      --surface-3: #cfe5fc;
+      --surface-hover: #ebf4ff;
+      --ink: #3b4e66;
+      --ink-soft: #7790ad;
+      --line: #cbe2fc;
+      --accent: #56a5ef;
+      --accent-dark: #3583cf;
+      --accent-soft: #d3e9ff;
+      --income: #3ba37c;
+      --income-soft: #cdf4e0;
+      --expense: #e3647f;
+      --expense-soft: #ffdfe6;
+      --transfer: #7d74c7;
+      --transfer-soft: #e5e3ff;
+      --warn: #b5841d;
+      --warn-soft: #fff2bd;
+      --info: #4685de;
+      --info-dark: #2f69bd;
+      --info-soft: #d3e9ff;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #d3e9ff;
+      --pastel-net-bg: #fff2bd;
+      --pastel-toast-bg: #fff2bd;
+    }
+
+    /* --- Palette 6: Pastel Peach Bear --- */
+    html[data-theme="pastel-peach"] {
+      --bg: #fff5ef;
+      --surface: #ffffff;
+      --surface-2: #ffe9dc;
+      --surface-3: #ffd9c4;
+      --surface-hover: #fff0e8;
+      --ink: #5b443b;
+      --ink-soft: #9c7f73;
+      --line: #fad7c5;
+      --accent: #f08662;
+      --accent-dark: #d66843;
+      --accent-soft: #ffdcc9;
+      --income: #3ca37c;
+      --income-soft: #cdf4e0;
+      --expense: #de5c77;
+      --expense-soft: #ffdce4;
+      --transfer: #9470b8;
+      --transfer-soft: #eadcff;
+      --warn: #b5821c;
+      --warn-soft: #fff2bd;
+      --info: #5490db;
+      --info-dark: #3a70b8;
+      --info-soft: #d6e9ff;
+      --wa: #3fae82;
+      --wa-dark: #2c8c66;
+      --pastel-hero-bg: #ffdcc9;
+      --pastel-net-bg: #fff2bd;
+      --pastel-toast-bg: #fff2bd;
+    }
   </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('kaslyai_user_theme');
+        if (t && t !== 'default-light') {
+          document.documentElement.setAttribute('data-theme', t);
+          if (t.indexOf('pastel-') === 0) {
+            var l = document.createElement('link');
+            l.id = 'kaslyai-pastel-font';
+            l.rel = 'stylesheet';
+            l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap';
+            document.head.appendChild(l);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -8121,7 +9140,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;">
           <div>
             <div class="eyebrow" id="greetingDate">—</div>
-            <h1>Beranda</h1>
+            <h1>Beranda <span id="heroThemeMascot" class="pastel-hero-mascot" aria-hidden="true"></span></h1>
           </div>
           <div class="last-sync-label" id="lastSyncLabel"></div>
         </div>
@@ -8557,7 +9576,7 @@
       <!-- AKUN: buka modal berisi nama, no WhatsApp, status langganan/token, & ganti kata sandi -->
       <button type="button" class="settings-row-card" onclick="openModalAkun()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="3.4" />
               <path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6" />
@@ -8569,11 +9588,30 @@
           </div>
         </div>
       </button>
+      <!-- TEMA: pilih tema default terang/gelap atau tema pastel SVG kustom -->
+      <button type="button" class="settings-row-card" id="settTemaRow" onclick="openModalTema()">
+        <div class="sr-row">
+          <span class="sr-icon" data-sett-icon="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 0 0 0 18 1.6 1.6 0 0 0 1.6-1.6c0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.6h1.9A4.7 4.7 0 0 0 21 10.9C21 6.5 17 3 12 3Z" />
+              <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="8" r="1" fill="currentColor" stroke="none" />
+            </svg></span>
+          <div class="sr-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Tema</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span id="settTemaLabel" style="font-size:12.5px;font-weight:600;color:var(--ink-soft);">Bawaan (Terang)</span>
+              <span class="sr-arrow">›</span>
+            </span>
+          </div>
+        </div>
+      </button>
       <!-- DASHBOARD ADMIN: hanya tampil untuk akun admin (dicek di renderAkunCard) -->
       <button type="button" class="settings-row-card" id="settAdminDashboardRow" style="display:none;"
         onclick="openAdminDashboard()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="9" rx="1.5" />
               <rect x="14" y="3" width="7" height="5" rx="1.5" />
@@ -8586,7 +9624,7 @@
       <!-- DATA: buka modal pilihan Export / Import -->
       <button type="button" class="settings-row-card" onclick="openModal('modalData')">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <ellipse cx="12" cy="6" rx="8" ry="3" />
               <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
@@ -8600,7 +9638,7 @@
       <button type="button" class="settings-row-card"
         onclick="setCatManageType('expense');openModal('modalCategories')">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="kategori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path
                 d="M12 3h6a2 2 0 0 1 2 2v6a2 2 0 0 1-.6 1.4l-8 8a2 2 0 0 1-2.8 0l-6-6a2 2 0 0 1 0-2.8l8-8A2 2 0 0 1 12 3Z" />
@@ -8611,7 +9649,7 @@
       </button>
       <button type="button" class="settings-row-card" onclick="openWalletManageModal()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="dompet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z" />
               <circle cx="17" cy="13" r="1.1" fill="currentColor" stroke="none" />
@@ -8621,7 +9659,7 @@
       </button>
       <button type="button" class="settings-row-card" onclick="openNavConfigManage()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="6" rx="1.5" />
               <rect x="3" y="14" width="8" height="6" rx="1.5" />
@@ -8632,7 +9670,7 @@
       </button>
       <button type="button" class="settings-row-card" onclick="copySyncUrlToClipboard()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 12a4 4 0 0 1 0-5.7l2-2a4 4 0 1 1 5.7 5.7l-1 1" />
               <path d="M15 12a4 4 0 0 1 0 5.7l-2 2a4 4 0 1 1-5.7-5.7l1-1" />
@@ -8642,7 +9680,7 @@
       </button>
       <button type="button" class="settings-row-card" onclick="openModal('modalApiKey')">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="apikey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="8" cy="15" r="4" />
               <path d="M11 12l9-9" />
@@ -8654,7 +9692,7 @@
       </button>
       <button type="button" class="settings-row-card" id="settNotifRow" onclick="handleNotificationRowClick()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10Z" />
               <path d="M10 19a2 2 0 0 0 4 0" />
@@ -8680,7 +9718,7 @@
       </button>
       <button type="button" class="settings-row-card" id="settInstallAppRow" onclick="handleInstallAppClick()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
@@ -8704,7 +9742,7 @@
       <!-- Auto-Reply Asisten WhatsApp dikontrol penuh dari Dashboard Admin -->
       <button type="button" class="settings-row-card danger" onclick="openResetConfirm()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 7h16" />
               <path d="M10 11v6" />
@@ -8717,7 +9755,7 @@
       </button>
       <button type="button" class="settings-row-card danger" onclick="logoutUser()">
         <div class="sr-row">
-          <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <span class="sr-icon" data-sett-icon="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
               <path d="M16 17l5-5-5-5" />
@@ -10019,7 +11057,7 @@
 
           <button type="button" class="settings-row-card" style="margin-top:8px;" onclick="openGantiPasswordModal()">
             <div class="sr-row">
-              <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              <span class="sr-icon" data-sett-icon="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round">
                   <rect x="5" y="11" width="14" height="9" rx="2" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -10041,7 +11079,7 @@
         <div class="modal-body">
           <button type="button" class="settings-row-card" onclick="exportData()">
             <div class="sr-row">
-              <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              <span class="sr-icon" data-sett-icon="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v11" />
                   <path d="M7 9l5 5 5-5" />
@@ -10053,7 +11091,7 @@
           <button type="button" class="settings-row-card" style="margin-top:8px;"
             onclick="document.getElementById('importFileInput').click()">
             <div class="sr-row">
-              <span class="sr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              <span class="sr-icon" data-sett-icon="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 14V3" />
                   <path d="M7 8l5-5 5 5" />
@@ -10062,6 +11100,25 @@
               <span class="sr-title">Import Data <span class="sr-arrow">›</span></span>
             </div>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: PILIH TEMA APLIKASI ==================== -->
+    <div class="modal-overlay modal-center" id="modalTema">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Pilih Tema</h3>
+          <button class="modal-close" onclick="closeModal('modalTema')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;line-height:1.5;">
+            Pilihan tema otomatis tersimpan di akun kamu dan ikut sinkron saat dibuka di perangkat lain.
+          </p>
+          <div class="tema-section-label">Tema Bawaan</div>
+          <div class="tema-default-grid" id="temaDefaultGrid"></div>
+          <div class="tema-section-label">Tema Pastel Lucu (Ikon SVG Kustom)</div>
+          <div class="tema-pastel-grid" id="temaPastelGrid"></div>
         </div>
       </div>
     </div>
@@ -11283,6 +12340,7 @@
       if (lastUserId && lastUserId !== userId) {
         console.warn('Deteksi pergantian akun di device ini — membersihkan cache lokal supaya data tidak campur.');
         clearAllUserLocalData();
+        if (typeof applyTheme === 'function') applyTheme('default-light', { skipRender: true });
       }
       try { localStorage.setItem(LS_LAST_USER_ID, userId); } catch (e) { }
     }
@@ -13104,6 +14162,27 @@
               }
             }
           )
+          .on(
+            'postgres_changes',
+            {
+              event: '*',
+              schema: 'public',
+              table: 'user_settings',
+              filter: `user_id=eq.${currentUserId}`
+            },
+            async (payload) => {
+              const row = payload && payload.new;
+              if (row && row.nav_config && row.nav_config.theme) {
+                const remTs = Number(row.nav_config.themeUpdatedAt) || 0;
+                const localCfgNow = getNavConfig();
+                const locTs = Number(localCfgNow.themeUpdatedAt) || 0;
+                if (remTs > locTs && row.nav_config.theme !== getAppliedThemeId()) {
+                  setNavConfigLocalOnly({ ...localCfgNow, theme: row.nav_config.theme, themeUpdatedAt: remTs });
+                  applyTheme(row.nav_config.theme);
+                }
+              }
+            }
+          )
           .subscribe((status) => {
             console.log('[Realtime] Subscription status:', status);
           });
@@ -13359,7 +14438,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.117)';
+      const version = ' (v3.6.119)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -13599,6 +14678,7 @@
             console.log('Reset signal detected from another device (reset_at:', new Date(serverResetAt).toISOString(), '). Clearing local state...');
             localStorage.setItem('last_reset_at', serverResetAt.toString());
             Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+            try { localStorage.removeItem('kaslyai_user_theme'); } catch (e) { }
             location.reload();
             return;
           }
@@ -13856,8 +14936,35 @@
               merged.chatSession = (localChatTs >= remoteChatTs) ? localCfg.chatSession : remoteCfg.chatSession;
               merged.chatUpdatedAt = Math.max(localChatTs, remoteChatTs);
 
+              const localThemeTs = Number(localCfg.themeUpdatedAt) || 0;
+              const remoteThemeTs = Number(remoteCfg.themeUpdatedAt) || 0;
+              if (localThemeTs > remoteThemeTs) {
+                merged.theme = localCfg.theme;
+                merged.themeUpdatedAt = localThemeTs;
+              } else if (remoteCfg.theme) {
+                merged.theme = remoteCfg.theme;
+                merged.themeUpdatedAt = remoteThemeTs;
+              } else {
+                merged.theme = localCfg.theme || 'default-light';
+                merged.themeUpdatedAt = localThemeTs;
+              }
+
               setNavConfigLocalOnly(merged);
+              if (typeof applyTheme === 'function' && merged.theme && merged.theme !== getAppliedThemeId()) {
+                applyTheme(merged.theme, { skipRender: true });
+              }
               recalculateWalletBalances();
+            } else if (remChkSettings.nav_config && remChkSettings.nav_config.theme) {
+              const localCfg = getNavConfig();
+              const localThemeTs = Number(localCfg.themeUpdatedAt) || 0;
+              const remoteThemeTs = Number(remChkSettings.nav_config.themeUpdatedAt) || 0;
+              if (remoteThemeTs >= localThemeTs) {
+                const updatedCfg = { ...localCfg, theme: remChkSettings.nav_config.theme, themeUpdatedAt: remoteThemeTs };
+                setNavConfigLocalOnly(updatedCfg);
+                if (typeof applyTheme === 'function' && updatedCfg.theme !== getAppliedThemeId()) {
+                  applyTheme(updatedCfg.theme, { skipRender: true });
+                }
+              }
             }
             if (remChkSettings.sheets_web_app_url != null) {
               const curS = getSettings();
@@ -14000,6 +15107,7 @@
       if (iconEl) {
         iconEl.style.background = iconBg;
         iconEl.style.color = iconColor;
+        iconEl.setAttribute('data-danger', opts.danger === false ? '0' : '1');
       }
 
       openModal('modalConfirmDialog');
@@ -14326,6 +15434,9 @@
       const walletOrder = (raw && Array.isArray(raw.walletOrder)) ? raw.walletOrder : [];
       const walletOrderUpdatedAt = (raw && Number(raw.walletOrderUpdatedAt)) || 0;
 
+      const theme = (raw && typeof raw.theme === 'string' && raw.theme) ? raw.theme : 'default-light';
+      const themeUpdatedAt = (raw && Number(raw.themeUpdatedAt)) || 0;
+
       return {
         core,
         heroWallets,
@@ -14341,7 +15452,9 @@
         categoryOrder,
         categoryOrderUpdatedAt,
         walletOrder,
-        walletOrderUpdatedAt
+        walletOrderUpdatedAt,
+        theme,
+        themeUpdatedAt
       };
     }
     function getHeroWallets() {
@@ -14409,13 +15522,367 @@
       scheduleSync();
     }
     function navOtherPages(core) { return ALL_PAGES_ORDER.filter(t => !core.includes(t)); }
+
+    /* =========================================================
+       THEME ENGINE, CUSTOM PASTEL SVGs & ACCOUNT SYNC
+       ========================================================= */
+    const APP_THEMES = [
+      {
+        id: 'default-light',
+        group: 'default',
+        name: 'Bawaan (Terang)',
+        desc: 'Tampilan asli KaslyAI',
+        metaColor: '#0F766E',
+        bgColor: '#F5F7F6',
+        preview: { bg: '#F5F7F6', card: '#FFFFFF', accent: '#0F766E', soft: '#DCF1EE', dot1: '#1E8F5A', dot2: '#C4453B', line: '#E3E9E7', dark: false },
+        mascot: null
+      },
+      {
+        id: 'default-dark',
+        group: 'default',
+        name: 'Bawaan (Gelap)',
+        desc: 'Mode malam teal elegan',
+        metaColor: '#0C1312',
+        bgColor: '#0C1312',
+        preview: { bg: '#0C1312', card: '#15201E', accent: '#14B8A6', soft: '#133A36', dot1: '#34D399', dot2: '#FB7185', line: '#283B37', dark: true },
+        mascot: null
+      },
+      {
+        id: 'pastel-nikah',
+        group: 'pastel',
+        name: 'Pastel Nikah',
+        desc: 'Pink manis ala Tabungan Nikah',
+        metaColor: '#fff3f8',
+        bgColor: '#fff3f8',
+        preview: { bg: '#fff3f8', card: '#ffffff', accent: '#ff7eb3', soft: '#e3d9ff', dot1: '#cdf4e0', dot2: '#fff2bd', line: '#f5deea', dark: false },
+        mascot: 'ring'
+      },
+      {
+        id: 'pastel-nikah-dark',
+        group: 'pastel',
+        name: 'Pastel Nikah Gelap',
+        desc: 'Plum malam & pastel lembut',
+        metaColor: '#2a2230',
+        bgColor: '#2a2230',
+        preview: { bg: '#2a2230', card: '#382e40', accent: '#ff8fbd', soft: '#4c4170', dot1: '#6fdcae', dot2: '#fde073', line: '#4b3d55', dark: true },
+        mascot: 'moon'
+      },
+      {
+        id: 'pastel-matcha',
+        group: 'pastel',
+        name: 'Matcha Latte',
+        desc: 'Hijau sage & mint segar',
+        metaColor: '#f2faf4',
+        bgColor: '#f2faf4',
+        preview: { bg: '#f2faf4', card: '#ffffff', accent: '#52b886', soft: '#cdf4e0', dot1: '#ffe27a', dot2: '#ffd1e3', line: '#cbe8d6', dark: false },
+        mascot: 'sprout'
+      },
+      {
+        id: 'pastel-lavender',
+        group: 'pastel',
+        name: 'Lavender Dream',
+        desc: 'Ungu lilac & berry lembut',
+        metaColor: '#f6f2ff',
+        bgColor: '#f6f2ff',
+        preview: { bg: '#f6f2ff', card: '#ffffff', accent: '#9b7bf7', soft: '#e3d9ff', dot1: '#ffd1e3', dot2: '#cdf4e0', line: '#dfd4fa', dark: false },
+        mascot: 'bunny'
+      },
+      {
+        id: 'pastel-sky',
+        group: 'pastel',
+        name: 'Sky Cloud',
+        desc: 'Biru langit & krim awan',
+        metaColor: '#eff7ff',
+        bgColor: '#eff7ff',
+        preview: { bg: '#eff7ff', card: '#ffffff', accent: '#56a5ef', soft: '#d3e9ff', dot1: '#fff2bd', dot2: '#ffd1e3', line: '#cbe2fc', dark: false },
+        mascot: 'plane'
+      },
+      {
+        id: 'pastel-peach',
+        group: 'pastel',
+        name: 'Peach Bear',
+        desc: 'Persik hangat & beruang lucu',
+        metaColor: '#fff5ef',
+        bgColor: '#fff5ef',
+        preview: { bg: '#fff5ef', card: '#ffffff', accent: '#f08662', soft: '#ffdcc9', dot1: '#fff2bd', dot2: '#cdf4e0', line: '#fad7c5', dark: false },
+        mascot: 'bear'
+      }
+    ];
+
+    const PASTEL_SVGS = {
+      heart: '<path d="M12 20.5C5 15 3 11.5 3 8.5a4.5 4.5 0 0 1 9-1.8 4.5 4.5 0 0 1 9 1.8c0 3-2 6.5-9 12z" fill="#ff9ec4"/><circle cx="7.5" cy="8" r="1.2" fill="#fff" stroke="none"/>',
+      star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="#ffe27a"/>',
+      ring: '<circle cx="12" cy="15" r="6" fill="none" stroke="#f2b84b" stroke-width="3"/><path d="M8.5 8L10 4h4l1.5 4-3.5 3z" fill="#bfe3ff"/><path d="M10 4l2 7 2-7M8.5 8h7" fill="none" stroke-width="1"/>',
+      flower: '<g fill="#ffc2dd"><circle cx="12" cy="6.5" r="3.5"/><circle cx="17.2" cy="10.3" r="3.5"/><circle cx="15.2" cy="16.4" r="3.5"/><circle cx="8.8" cy="16.4" r="3.5"/><circle cx="6.8" cy="10.3" r="3.5"/></g><circle cx="12" cy="12" r="3" fill="#ffe27a"/>',
+      bear: '<circle cx="6" cy="6.5" r="3" fill="#e8c4a0"/><circle cx="18" cy="6.5" r="3" fill="#e8c4a0"/><circle cx="12" cy="13" r="8" fill="#f3d3b0"/><ellipse cx="12" cy="15.5" rx="3.2" ry="2.4" fill="#fff5ea"/><circle cx="9" cy="11.5" r="1" fill="#6b4a5a" stroke="none"/><circle cx="15" cy="11.5" r="1" fill="#6b4a5a" stroke="none"/><path d="M11 14.5h2l-1 1.2z" fill="#6b4a5a"/><circle cx="7" cy="14" r="1.2" fill="#ffb3c8" stroke="none"/><circle cx="17" cy="14" r="1.2" fill="#ffb3c8" stroke="none"/>',
+      bunny: '<ellipse cx="8.5" cy="6" rx="2.3" ry="5" fill="#fff"/><ellipse cx="15.5" cy="6" rx="2.3" ry="5" fill="#fff"/><ellipse cx="8.5" cy="6.5" rx="1" ry="3" fill="#ffc2dd" stroke="none"/><ellipse cx="15.5" cy="6.5" rx="1" ry="3" fill="#ffc2dd" stroke="none"/><circle cx="12" cy="15" r="7" fill="#fff"/><circle cx="9.3" cy="14" r="1" fill="#6b4a5a" stroke="none"/><circle cx="14.7" cy="14" r="1" fill="#6b4a5a" stroke="none"/><path d="M11 16h2l-1 1z" fill="#ff9ec4"/><circle cx="7.6" cy="16.5" r="1.1" fill="#ffb3c8" stroke="none"/><circle cx="16.4" cy="16.5" r="1.1" fill="#ffb3c8" stroke="none"/>',
+      chick: '<circle cx="12" cy="13" r="8" fill="#ffe680"/><circle cx="9" cy="12" r="1" fill="#6b4a5a" stroke="none"/><circle cx="15" cy="12" r="1" fill="#6b4a5a" stroke="none"/><path d="M10.5 14.5h3L12 16.5z" fill="#ffa862"/><path d="M12 5c-1-2 1-3 2-2" fill="none"/>',
+      sprout: '<path d="M12 21v-9" fill="none"/><path d="M12 12C12 7 8 5 4 6c0 4 3 6 8 6z" fill="#b8ecc9"/><path d="M12 14c0-4 3-6 8-5 0 4-3 6-8 5z" fill="#9fe0b6"/>',
+      sparkle: '<path d="M11 2c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z" fill="#fff0a0"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="#ffc2dd"/>',
+      coin: '<circle cx="12" cy="12" r="9" fill="#ffe27a"/><path d="M12 7.5l1.3 3 3.2.3-2.4 2.1.7 3.1-2.8-1.7-2.8 1.7.7-3.1-2.4-2.1 3.2-.3z" fill="#fff" stroke-width=".8"/>',
+      bag: '<path d="M5 8h14l-1 12H6z" fill="#ffc9b0"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M9.5 14q2.5 2 5 0" fill="none"/><circle cx="9.5" cy="12" r=".9" fill="#7a5c80" stroke="none"/><circle cx="14.5" cy="12" r=".9" fill="#7a5c80" stroke="none"/>',
+      receipt: '<path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z" fill="#fff6c9"/><path d="M9 8h6M9 12h6M9 16h4" fill="none"/>',
+      trash: '<path d="M5 7h14l-1 13H6z" fill="#ffd1e3"/><path d="M4 7h16M9 7V4h6v3M10 11v6M14 11v6" fill="none"/>',
+      down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke-width="2.2"/>',
+      upload: '<path d="M12 15V4M7 9l5-5 5 5M5 20h14" fill="none" stroke-width="2.2"/>',
+      box: '<rect x="3" y="8" width="18" height="12" rx="2" fill="#cdf4e0"/><path d="M9 8V5h6v3M3 13h18" fill="none"/><rect x="10.5" y="11.5" width="3" height="3" fill="#fff"/>',
+      candy: '<path d="M7.5 9.5L3 6.5v11l4.5-3z" fill="#ffd1e3"/><path d="M16.5 9.5l4.5-3v11l-4.5-3z" fill="#ffd1e3"/><circle cx="12" cy="12" r="5" fill="#ffb3d1"/><path d="M10 10.5q2 2 4 0" fill="none"/>',
+      ribbon: '<path d="M12 11L5 6c-2 3 0 7 7 5zm0 0l7-5c2 3 0 7-7 5z" fill="#ff9ec4"/><path d="M11 13l-2 7 3-2 3 2-2-7" fill="#ffc2dd"/><circle cx="12" cy="11" r="2.2" fill="#ffc2dd"/>',
+      medal: '<path d="M8 3l4 7 4-7" fill="#bfe3ff"/><circle cx="12" cy="15" r="6" fill="#ffe27a"/><path d="M12 12l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff" stroke-width=".8"/>',
+      target: '<circle cx="12" cy="12" r="9" fill="#ffd1e3"/><circle cx="12" cy="12" r="5.5" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#ff9ec4"/>',
+      chart: '<rect x="4" y="12" width="4" height="8" rx="1" fill="#ffd1e3"/><rect x="10" y="7" width="4" height="13" rx="1" fill="#cdf4e0"/><rect x="16" y="3" width="4" height="17" rx="1" fill="#bfe3ff"/>',
+      book: '<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z" fill="#ffd9c4"/><path d="M9 9h7M9 13h5" fill="none"/>',
+      home: '<path d="M5 11l7-7 7 7v9H5z" fill="#ffd1e3"/><path d="M3.5 12L12 4l8.5 8" fill="none"/><rect x="10" y="14" width="4" height="6" fill="#fff"/>',
+      moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#ffe27a"/>',
+      plane: '<path d="M3 11l18-7-6 17-3-7z" fill="#bfe3ff"/><path d="M12 14l9-10" fill="none"/>',
+      crown: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#ffe27a"/><circle cx="12" cy="14" r="1.3" fill="#ff9ec4" stroke="none"/>',
+      chat: '<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 4V6Z" fill="#d3e9ff"/><circle cx="9.5" cy="10" r="1" fill="#7a5c80" stroke="none"/><circle cx="14.5" cy="10" r="1" fill="#7a5c80" stroke="none"/><path d="M10.5 12.5q1.5 1.3 3 0" fill="none"/>',
+      bell: '<path d="M6 10a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 14 6 10Z" fill="#ffe27a"/><path d="M10 19a2 2 0 0 0 4 0" fill="none"/>',
+      key: '<circle cx="8" cy="15" r="4" fill="#ffe27a"/><path d="M11 12l9-9M16 7l3 3M13 10l2 2" fill="none" stroke-width="1.6"/>',
+      lock: '<rect x="5" y="11" width="14" height="9" rx="2.5" fill="#ffd1e3"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none"/><circle cx="12" cy="15.5" r="1.2" fill="#7a5c80" stroke="none"/>',
+      logout: '<path d="M9 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3" fill="#ffdcc9"/><path d="M15 16l4-4-4-4M19 12H9" fill="none" stroke-width="1.6"/>'
+    };
+
+    const PASTEL_TAB_ICONS = {
+      beranda: 'home',
+      laporan: 'chart',
+      transaksi: 'receipt',
+      budget: 'target',
+      crosscheck: 'medal',
+      checklist: 'book',
+      tujuan: 'ring',
+      utang: 'coin',
+      chat: 'chat',
+      settings: 'flower',
+      lainnya: 'candy'
+    };
+
+    const PASTEL_SETTINGS_ICONS = {
+      akun: 'bear',
+      tema: 'ribbon',
+      admin: 'crown',
+      data: 'box',
+      kategori: 'flower',
+      dompet: 'bag',
+      nav: 'star',
+      link: 'plane',
+      apikey: 'key',
+      notif: 'bell',
+      install: 'down',
+      reset: 'trash',
+      logout: 'logout',
+      password: 'lock',
+      export: 'down',
+      import: 'upload'
+    };
+
+    function pastelSvgMarkup(key, size) {
+      size = size || 20;
+      const body = PASTEL_SVGS[key] || PASTEL_SVGS.sparkle;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#7a5c80" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+    }
+
+    function getThemeMeta(themeId) {
+      return APP_THEMES.find(t => t.id === themeId) || APP_THEMES[0];
+    }
+
+    function getAppliedThemeId() {
+      return document.documentElement.getAttribute('data-theme') || 'default-light';
+    }
+
+    function isDefaultLightTheme() {
+      return getAppliedThemeId() === 'default-light';
+    }
+
+    function isPastelTheme(themeId) {
+      const id = themeId || getAppliedThemeId();
+      return String(id).startsWith('pastel-');
+    }
+
+    function getAppTheme() {
+      try {
+        const cfg = getNavConfig();
+        if (cfg && cfg.theme && APP_THEMES.some(t => t.id === cfg.theme)) return cfg.theme;
+      } catch (e) { }
+      try {
+        const cached = localStorage.getItem('kaslyai_user_theme');
+        if (cached && APP_THEMES.some(t => t.id === cached)) return cached;
+      } catch (e) { }
+      return 'default-light';
+    }
+
+    function ensurePastelFontLoaded() {
+      if (document.getElementById('kaslyai-pastel-font')) return;
+      const link = document.createElement('link');
+      link.id = 'kaslyai-pastel-font';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap';
+      document.head.appendChild(link);
+    }
+
+    function applyThemeIcons(themeId) {
+      const usePastel = isPastelTheme(themeId);
+      const meta = getThemeMeta(themeId);
+
+      // 1. Side-nav items (desktop)
+      document.querySelectorAll('#sideNav .nav-item[data-tab]').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        const svgEl = btn.querySelector('svg');
+        if (!svgEl) return;
+        if (!btn.dataset.defaultSvg) btn.dataset.defaultSvg = svgEl.outerHTML;
+        if (usePastel) {
+          const iconKey = PASTEL_TAB_ICONS[tab] || 'star';
+          svgEl.outerHTML = pastelSvgMarkup(iconKey, 20);
+        } else if (btn.dataset.defaultSvg) {
+          svgEl.outerHTML = btn.dataset.defaultSvg;
+        }
+      });
+
+      // 2. Settings row icons (#page-settings, #modalAkun, #modalData)
+      document.querySelectorAll('.sr-icon[data-sett-icon]').forEach(span => {
+        if (!span.dataset.defaultSvg) span.dataset.defaultSvg = span.innerHTML;
+        if (usePastel) {
+          const key = PASTEL_SETTINGS_ICONS[span.getAttribute('data-sett-icon')] || 'sparkle';
+          span.innerHTML = pastelSvgMarkup(key, 20);
+        } else if (span.dataset.defaultSvg) {
+          span.innerHTML = span.dataset.defaultSvg;
+        }
+      });
+
+      // 3. Beranda floating cute pastel mascot
+      const mascotEl = document.getElementById('heroThemeMascot');
+      if (mascotEl) {
+        if (usePastel && meta.mascot) {
+          mascotEl.innerHTML = pastelSvgMarkup(meta.mascot, 26);
+        } else {
+          mascotEl.innerHTML = '';
+        }
+      }
+    }
+
+    function applyTheme(themeId, opts) {
+      opts = opts || {};
+      const meta = getThemeMeta(themeId);
+      const validId = meta.id;
+
+      if (validId === 'default-light') {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.removeItem('kaslyai_user_theme'); } catch (e) { }
+      } else {
+        document.documentElement.setAttribute('data-theme', validId);
+        if (isPastelTheme(validId)) ensurePastelFontLoaded();
+        try { localStorage.setItem('kaslyai_user_theme', validId); } catch (e) { }
+      }
+
+      // Update PWA theme-color & background-color meta tags
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', meta.metaColor);
+      const metaBg = document.querySelector('meta[name="background-color"]');
+      if (metaBg) metaBg.setAttribute('content', meta.bgColor);
+
+      // Update label di Settings
+      const settLabel = document.getElementById('settTemaLabel');
+      if (settLabel) settLabel.textContent = meta.name;
+
+      // Update icons (hanya ubah di tema pastel; restore persis di default-light/default-dark)
+      applyThemeIcons(validId);
+
+      // Refresh UI picker jika modal Tema sedang terbuka
+      if (typeof renderModalTemaGrid === 'function') {
+        const mTema = document.getElementById('modalTema');
+        if (mTema && mTema.classList.contains('open')) renderModalTemaGrid();
+      }
+
+      if (!opts.skipRender) {
+        if (typeof renderBottomNav === 'function') renderBottomNav();
+        if (typeof refreshAllViews === 'function') refreshAllViews();
+      }
+    }
+
+    async function setAppTheme(themeId) {
+      const meta = getThemeMeta(themeId);
+      const validId = meta.id;
+      const nowTs = Date.now();
+      const cfg = getNavConfig();
+      cfg.theme = validId;
+      cfg.themeUpdatedAt = nowTs;
+      setNavConfigLocalOnly(cfg);
+      applyTheme(validId);
+      try { localStorage.removeItem('last_pushed_user_settings_hash'); } catch (e) { }
+
+      if (supabaseClient && navigator.onLine && currentUserId) {
+        const code = getAccessCode();
+        try {
+          await supabaseClient.from('user_settings').upsert({
+            access_code: code,
+            user_id: currentUserId,
+            nav_config: cfg,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'access_code' });
+        } catch (e) {
+          console.warn('Gagal langsung simpan tema ke server, akan retry via sync:', e);
+        }
+      }
+      if (typeof scheduleSync === 'function') scheduleSync(800);
+      showToast('Tema diubah ke ' + meta.name);
+    }
+
+    function renderModalTemaGrid() {
+      const activeId = getAppTheme();
+      const defaultWrap = document.getElementById('temaDefaultGrid');
+      const pastelWrap = document.getElementById('temaPastelGrid');
+      const cardHtml = (t) => {
+        const p = t.preview;
+        const isActive = t.id === activeId;
+        const iconPreview = t.mascot
+          ? pastelSvgMarkup(t.mascot, 18)
+          : `<span style="width:14px;height:14px;border-radius:50%;background:${p.accent};display:inline-block;"></span>`;
+        return `<button type="button" class="tema-card${isActive ? ' active' : ''}" onclick="setAppTheme('${t.id}')">
+          <div class="tema-preview${t.group === 'pastel' ? ' is-pastel' : ''}" style="background:${p.bg};border-color:${p.line};">
+            <div class="tema-preview-top">
+              <span class="tema-preview-pill" style="background:${p.accent};"></span>
+              <span class="tema-preview-dots">
+                <span style="background:${p.dot1};"></span>
+                <span style="background:${p.dot2};"></span>
+              </span>
+            </div>
+            <div class="tema-preview-card" style="background:${p.card};border:1px ${t.group === 'pastel' ? 'dashed' : 'solid'} ${p.line};">
+              <div class="tema-preview-bars">
+                <i style="width:72%;background:${p.soft};"></i>
+                <i style="width:48%;background:${p.line};"></i>
+              </div>
+              ${iconPreview}
+            </div>
+          </div>
+          <div class="tema-meta">
+            <div style="min-width:0;">
+              <div class="tema-name">${t.name}</div>
+              <div class="tema-desc">${t.desc}</div>
+            </div>
+            <span class="tema-check">${ICON_CHECK}</span>
+          </div>
+        </button>`;
+      };
+      if (defaultWrap) defaultWrap.innerHTML = APP_THEMES.filter(t => t.group === 'default').map(cardHtml).join('');
+      if (pastelWrap) pastelWrap.innerHTML = APP_THEMES.filter(t => t.group === 'pastel').map(cardHtml).join('');
+    }
+
+    function openModalTema() {
+      renderModalTemaGrid();
+      openModal('modalTema');
+    }
+
     function pageIconSvg(tab, size) {
       size = size || 20;
+      if (isPastelTheme()) {
+        return pastelSvgMarkup(PASTEL_TAB_ICONS[tab] || 'star', size);
+      }
       const meta = PAGE_META[tab];
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">${meta ? meta.icon : ''}</svg>`;
     }
     function navIconBoxHtml(tab) {
-      return `<div style="width:34px;height:34px;border-radius:9px;background:var(--surface-2);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${pageIconSvg(tab, 19)}</div>`;
+      const pastelStyle = isPastelTheme() ? 'border:1.5px dashed var(--line);background:var(--accent-soft);' : '';
+      return `<div style="width:34px;height:34px;border-radius:9px;background:var(--surface-2);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;${pastelStyle}">${pageIconSvg(tab, 19)}</div>`;
     }
 
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -14693,37 +16160,12 @@
       disp.textContent = text || '0';
     }
     function openAmountKeypad(inputId) {
-      keypadTargetId = inputId;
+      // Custom keypad dinonaktifkan: selalu gunakan keyboard bawaan perangkat/sistem.
       const input = document.getElementById(inputId);
-      keypadExpr = input ? parseRupiahInput(input.value).toString().replace(/^0$/, '') : '';
-
-      const labelEl = input ? (input.closest('.field')?.querySelector('label') || input.closest('.form-group')?.querySelector('label') || input.closest('.settings-row')?.querySelector('label')) : null;
-      const labelText = labelEl ? labelEl.textContent.trim() : 'Masukkan Jumlah';
-      const fieldLabel = document.getElementById('keypadFieldLabel');
-      if (fieldLabel) fieldLabel.textContent = labelText;
-      keypadUpdateDisplay();
-
-      openModal('modalKeypad');
-      if (!input) return;
-      requestAnimationFrame(() => {
-        const keypadModal = document.querySelector('#modalKeypad .modal');
-        const scrollParent = input.closest('.modal-body') || input.closest('.onb-overlay') || input.closest('.screen-main') || document.scrollingElement;
-        if (!keypadModal || !scrollParent) return;
-        const keypadHeight = keypadModal.offsetHeight;
-        /* Kasih ruang scroll tambahan di bawah form supaya field Jumlah selalu
-           bisa naik sepenuhnya di atas keypad, walau posisinya dekat akhir form. */
-        if (scrollParent.classList && (scrollParent.classList.contains('modal-body') || scrollParent.classList.contains('onb-overlay') || scrollParent.classList.contains('screen-main'))) {
-          scrollParent.style.paddingBottom = (keypadHeight + 28) + 'px';
-          keypadPadEl = scrollParent;
-        }
-        setTimeout(() => {
-          try {
-            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          } catch (e) {
-            input.scrollIntoView(false);
-          }
-        }, 100);
-      });
+      if (input) {
+        input.removeAttribute('readonly');
+        try { input.focus(); } catch (e) { }
+      }
     }
     function resetKeypadPad() {
       if (keypadPadEl) {
@@ -14869,59 +16311,13 @@
       try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; }
     }
     function shouldShowKeypad() {
-      return window.innerWidth <= 600 || isTouchFirstDevice();
+      return false;
     }
 
-    /* Keyboard fisik (mis. iPad + Magic Keyboard) saat keypad terbuka: angka, + - * /, titik, Backspace, Enter, Esc */
-    document.addEventListener('keydown', function (e) {
-      const kp = document.getElementById('modalKeypad');
-      if (!kp || !kp.classList.contains('open')) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key;
-      let handled = true;
-      if (/^[0-9]$/.test(k)) keypadPress(k);
-      else if (k === '+' || k === '-' || k === '*' || k === '/') keypadPress(k);
-      else if (k === '.' || k === ',') keypadPress('.');
-      else if (k === 'Backspace') keypadPress('back');
-      else if (k === 'Enter') keypadPress('next');
-      else if (k === 'Escape') closeModal('modalKeypad');
-      else handled = false;
-      if (handled) { e.preventDefault(); e.stopPropagation(); }
-    }, true);
-
     function setupAmountKeypadAutoTrigger() {
+      // Custom keypad dinonaktifkan: pastikan seluruh input nominal dapat langsung diketik dengan keyboard sistem.
       document.querySelectorAll('.amount-input input').forEach(input => {
-        if (input.dataset.keypadBound) return; // prevent duplicate binding
-        input.dataset.keypadBound = '1';
-
-        input.addEventListener('focus', function (e) {
-          if (!shouldShowKeypad()) return; // wide desktop — use physical keyboard only
-
-          const inputId = this.id;
-          if (!inputId) return;
-
-          // On true touch devices, prevent native keyboard from appearing
-          if (isTouchDevice()) {
-            this.setAttribute('readonly', 'readonly');
-            this.blur(); // dismiss native keyboard if it started opening
-          }
-
-          openAmountKeypad(inputId);
-        });
-
-        // On touch devices, tap should also trigger keypad
-        input.addEventListener('click', function (e) {
-          if (!shouldShowKeypad()) return;
-          if (!this.id) return;
-
-          const keypadOverlay = document.getElementById('modalKeypad');
-          if (keypadOverlay && keypadOverlay.classList.contains('open')) return; // already open
-
-          if (isTouchDevice()) {
-            this.setAttribute('readonly', 'readonly');
-          }
-          openAmountKeypad(this.id);
-        });
+        if (input.hasAttribute('readonly')) input.removeAttribute('readonly');
       });
     }
 
@@ -16529,9 +17925,12 @@
         return { label: l, value: values[i], color, cat, idx: i };
       }); // sudah terurut besar->kecil
       const colors = items.map(it => it.color);
+      const donutBorderColor = (typeof isDefaultLightTheme === 'function' && !isDefaultLightTheme())
+        ? ((getComputedStyle(document.documentElement).getPropertyValue('--surface') || '#fff').trim() || '#fff')
+        : '#fff';
       const newInst = new Chart(canvas, {
         type: 'doughnut',
-        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: donutBorderColor }] },
         options: {
           animation: opts.noAnimation ? false : { animateRotate: true, animateScale: false, duration: 600, easing: 'easeOutQuart' },
           plugins: { legend: { display: false }, tooltip: { enabled: false } },
@@ -17215,6 +18614,19 @@
       const allTx = getTransactions();
       const lineCanvas = document.getElementById('lineChart');
       if (lineChartInst) lineChartInst.destroy();
+      const useCustomTrendTheme = (typeof isDefaultLightTheme === 'function' && !isDefaultLightTheme());
+      const cs = useCustomTrendTheme ? getComputedStyle(document.documentElement) : null;
+      const chartInkSoft = cs ? (cs.getPropertyValue('--ink-soft').trim() || '#9BB0AC') : undefined;
+      const chartGridColor = cs ? (cs.getPropertyValue('--line').trim() || 'rgba(255,255,255,.1)') : undefined;
+      const chartIncColor = cs ? (cs.getPropertyValue('--income').trim() || '#1E8F5A') : '#1E8F5A';
+      const chartExpColor = cs ? (cs.getPropertyValue('--expense').trim() || '#C4453B') : '#C4453B';
+      const chartFontFam = (typeof isPastelTheme === 'function' && isPastelTheme()) ? 'Fredoka' : 'Inter';
+      const chartScaleOpt = useCustomTrendTheme
+        ? {
+            y: { beginAtZero: true, grace: '12%', grid: { color: chartGridColor }, ticks: { color: chartInkSoft, callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10, family: chartFontFam }, maxTicksLimit: 6 } },
+            x: { grid: { color: chartGridColor }, ticks: { color: chartInkSoft, font: { size: 10, family: chartFontFam, autoSkip: true, maxRotation: 0 }, maxTicksLimit: trendMonths === 1 ? 10 : (trendMonths > 6 ? 6 : trendMonths) } }
+          }
+        : null;
 
       if (trendMonths === 1) {
         // Tren harian utk bulan berjalan: 1 kurva Pengeluaran kumulatif (tgl 1 s/d hari ini),
@@ -17260,16 +18672,16 @@
           data: {
             labels: dayLabels,
             datasets: [
-              { label: 'Bulan Lalu', data: prevExpenseCumSeries, borderColor: '#B0B0B0', backgroundColor: 'rgba(176,176,176,.22)', borderWidth: 3, tension: .3, fill: true, pointRadius: 0, pointHoverRadius: 4, pointHitRadius: 20, borderDash: [5, 4], spanGaps: false },
-              { label: 'Bulan Ini', data: expenseCumSeries, borderColor: '#C4453B', backgroundColor: 'rgba(196,69,59,.08)', borderWidth: 3, tension: .3, fill: true, pointRadius: 0, pointHoverRadius: 4, pointHitRadius: 20, spanGaps: false }
+              { label: 'Bulan Lalu', data: prevExpenseCumSeries, borderColor: useCustomTrendTheme ? chartInkSoft : '#B0B0B0', backgroundColor: useCustomTrendTheme ? 'rgba(176,176,176,.16)' : 'rgba(176,176,176,.22)', borderWidth: 3, tension: .3, fill: true, pointRadius: 0, pointHoverRadius: 4, pointHitRadius: 20, borderDash: [5, 4], spanGaps: false },
+              { label: 'Bulan Ini', data: expenseCumSeries, borderColor: chartExpColor, backgroundColor: useCustomTrendTheme ? hexToRgba(chartExpColor, .14) : 'rgba(196,69,59,.08)', borderWidth: 3, tension: .3, fill: true, pointRadius: 0, pointHoverRadius: 4, pointHitRadius: 20, spanGaps: false }
             ]
           },
           plugins: [trendCrosshairPlugin],
           options: {
             animation: noAnimation ? false : { duration: 500, easing: 'easeOutQuart' },
             interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'line', boxWidth: 18, font: { size: 11, family: 'Inter' } } }, tooltip: { boxPadding: 6 } },
-            scales: { y: { beginAtZero: true, grace: '12%', ticks: { callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10 }, maxTicksLimit: 6 } }, x: { ticks: { font: { size: 10, autoSkip: true, maxRotation: 0 }, maxTicksLimit: 10 } } }
+            plugins: { legend: { position: 'bottom', labels: { color: useCustomTrendTheme ? chartInkSoft : undefined, usePointStyle: true, pointStyle: 'line', boxWidth: 18, font: { size: 11, family: chartFontFam } } }, tooltip: { boxPadding: 6 } },
+            scales: chartScaleOpt || { y: { beginAtZero: true, grace: '12%', ticks: { callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10 }, maxTicksLimit: 6 } }, x: { ticks: { font: { size: 10, autoSkip: true, maxRotation: 0 }, maxTicksLimit: 10 } } }
           }
         });
         return;
@@ -17291,8 +18703,8 @@
         data: {
           labels: monthLabels,
           datasets: [
-            { label: 'Pemasukan', data: incomeSeries, borderColor: '#1E8F5A', backgroundColor: 'rgba(30,143,90,.08)', borderWidth: 3, tension: 0, fill: true, pointRadius: showValueLabels ? 3.5 : 0, pointHoverRadius: showValueLabels ? 3.5 : 4, pointHitRadius: showValueLabels ? 0 : 20, pointBackgroundColor: '#1E8F5A' },
-            { label: 'Pengeluaran', data: expenseSeries, borderColor: '#C4453B', backgroundColor: 'rgba(196,69,59,.08)', borderWidth: 3, tension: 0, fill: true, pointRadius: showValueLabels ? 3.5 : 0, pointHoverRadius: showValueLabels ? 3.5 : 4, pointHitRadius: showValueLabels ? 0 : 20, pointBackgroundColor: '#C4453B' }
+            { label: 'Pemasukan', data: incomeSeries, borderColor: chartIncColor, backgroundColor: useCustomTrendTheme ? hexToRgba(chartIncColor, .14) : 'rgba(30,143,90,.08)', borderWidth: 3, tension: 0, fill: true, pointRadius: showValueLabels ? 3.5 : 0, pointHoverRadius: showValueLabels ? 3.5 : 4, pointHitRadius: showValueLabels ? 0 : 20, pointBackgroundColor: chartIncColor },
+            { label: 'Pengeluaran', data: expenseSeries, borderColor: chartExpColor, backgroundColor: useCustomTrendTheme ? hexToRgba(chartExpColor, .14) : 'rgba(196,69,59,.08)', borderWidth: 3, tension: 0, fill: true, pointRadius: showValueLabels ? 3.5 : 0, pointHoverRadius: showValueLabels ? 3.5 : 4, pointHitRadius: showValueLabels ? 0 : 20, pointBackgroundColor: chartExpColor }
           ]
         },
         plugins: showValueLabels ? [trendValueLabelsPlugin] : [trendCrosshairPlugin],
@@ -17301,8 +18713,8 @@
           // 3B: nilai sudah tampil langsung -> tanpa tooltip/klik-tahan & tanpa garis bidik. Event 'click' dipertahankan hanya supaya legenda tetap bisa di-toggle.
           ...(showValueLabels ? { events: ['click'], layout: { padding: { top: 14, right: 20 } } } : {}),
           interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'line', boxWidth: 18, font: { size: 11, family: 'Inter' } } }, tooltip: showValueLabels ? { enabled: false } : { boxPadding: 6 } },
-          scales: { y: { beginAtZero: true, grace: '12%', ticks: { callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10 }, maxTicksLimit: 6 } }, x: { ticks: { font: { size: 10, autoSkip: true, maxRotation: 0 }, maxTicksLimit: trendMonths > 6 ? 6 : trendMonths } } }
+          plugins: { legend: { position: 'bottom', labels: { color: useCustomTrendTheme ? chartInkSoft : undefined, usePointStyle: true, pointStyle: 'line', boxWidth: 18, font: { size: 11, family: chartFontFam } } }, tooltip: showValueLabels ? { enabled: false } : { boxPadding: 6 } },
+          scales: chartScaleOpt || { y: { beginAtZero: true, grace: '12%', ticks: { callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10 }, maxTicksLimit: 6 } }, x: { ticks: { font: { size: 10, autoSkip: true, maxRotation: 0 }, maxTicksLimit: trendMonths > 6 ? 6 : trendMonths } } }
         }
       });
     }
@@ -22379,6 +23791,8 @@
       const s = getSettings();
       const settSheetsEl = document.getElementById('settSheetsUrl');
       if (settSheetsEl) settSheetsEl.value = s.sheetsWebAppUrl || '';
+      const settTemaEl = document.getElementById('settTemaLabel');
+      if (settTemaEl && typeof getThemeMeta === 'function') settTemaEl.textContent = getThemeMeta(getAppTheme()).name;
       loadUserKeys();
       loadWaAutoReplySettings();
       updateNotificationSettingsUI();
@@ -22493,9 +23907,12 @@
       <span>${PAGE_META[tab].label}</span>
     </button>`).join('');
       const moreActive = other.includes(currentTab);
+      const moreIconHtml = (typeof isPastelTheme === 'function' && isPastelTheme())
+        ? pastelSvgMarkup(PASTEL_TAB_ICONS.lainnya, 22)
+        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>';
       const moreHtml = `
     <button class="nav-item${moreActive ? ' active' : ''}" data-tab="lainnya" onclick="openLainnyaSheet()">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
+      ${moreIconHtml}
       <span>Lainnya</span>
     </button>`;
       el.innerHTML = coreHtml + moreHtml;
@@ -23251,6 +24668,7 @@
       localStorage.setItem('last_reset_at', new Date(resetAt).getTime().toString());
       // Clear all local data but KEEP access code and URL so all linked devices stay on the same sync link
       Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+      try { localStorage.removeItem('kaslyai_user_theme'); } catch (e) { }
 
       closeResetConfirm();
       location.reload();
@@ -28824,6 +30242,7 @@ PERTANYAAN_USER:
 
       getAccessCode();
       checkEarlyAppShortcut();
+      if (typeof applyTheme === 'function') applyTheme(getAppTheme(), { skipRender: true });
       navInit();
       renderBottomNav();
       document.getElementById('trDate') && (document.getElementById('trDate').value = todayStr());
@@ -28859,6 +30278,18 @@ PERTANYAAN_USER:
                 else profile = profRes.data;
 
                 if (!setRes.error && setRes.data) settings = setRes.data;
+
+                if (settings && settings.nav_config && settings.nav_config.theme && typeof applyTheme === 'function') {
+                  const localCfgNow = getNavConfig();
+                  const remThemeTs = Number(settings.nav_config.themeUpdatedAt) || 0;
+                  const locThemeTs = Number(localCfgNow.themeUpdatedAt) || 0;
+                  if (remThemeTs >= locThemeTs) {
+                    setNavConfigLocalOnly({ ...localCfgNow, theme: settings.nav_config.theme, themeUpdatedAt: remThemeTs });
+                    if (settings.nav_config.theme !== getAppliedThemeId()) {
+                      applyTheme(settings.nav_config.theme);
+                    }
+                  }
+                }
 
                 // Update "aktif terakhir" tiap kali app dibuka & profil berhasil dimuat (fire-and-forget)
                 if (profile) {
@@ -29003,12 +30434,8 @@ PERTANYAAN_USER:
         activateDuePendingTransactions();
       });
 
-      // Setup auto-trigger keypad for amount inputs on mobile
+      // Custom keypad dinonaktifkan: semua input nominal langsung memakai keyboard bawaan perangkat/sistem.
       setupAmountKeypadAutoTrigger();
-
-      // Re-bind keypad triggers when modals open (they may contain amount inputs)
-      const _observer = new MutationObserver(() => setupAmountKeypadAutoTrigger());
-      _observer.observe(document.body, { childList: true, subtree: true });
 
       // Chat messages scroll listener to toggle Scroll to Bottom button
       const chatMessages = document.getElementById('chatMessages');
@@ -29943,11 +31370,13 @@ PERTANYAAN_USER:
       document.getElementById('txaiQuickStepEdit').style.display = 'block';
       navPush({ type: 'txai-step', step: 'edit' });
 
-      setupAmountKeypadAutoTrigger();
-
       if (tx.isDraft || !tx.amount) {
         setTimeout(() => {
-          openAmountKeypad('txaiEditAmount');
+          const amtEl = document.getElementById('txaiEditAmount');
+          if (amtEl) {
+            amtEl.removeAttribute('readonly');
+            try { amtEl.focus(); } catch (e) { }
+          }
         }, 150);
       }
     }
