@@ -12516,6 +12516,23 @@
     function categoryByNameAndType(name, type) {
       return getCategories().find(c => c.name === name && c.type === type);
     }
+    /* Ikon dompet otomatis berdasar nama dompet (dompet belum punya pengaturan ikon sendiri).
+       Memakai set ikon & kotak berwarna yang sama dengan kategori supaya tampilannya seragam. */
+    function walletIconSpec(w) {
+      const n = ((w && w.name) || '').toLowerCase();
+      const has = (re) => re.test(n);
+      if (has(/tabungan|seabank|sea bank|celengan|savings|deposito/)) return { icon: 'piggy', color: '#F97316' };
+      if (has(/kredivo|paylater|pay later|kredit|credit|akulaku|spaylater|kartu/)) return { icon: 'creditcard', color: '#7C3AED' };
+      if (has(/bibit|saham|reksa|invest|emas|crypto|kripto|bareksa|ajaib|stockbit|pluang|obligasi|sbn/)) return { icon: 'trending', color: '#059669' };
+      if (has(/bank|bca|bri|bni|mandiri|btn|cimb|permata|jago|jenius|blu|danamon|ocbc|mega/)) return { icon: 'landmark', color: '#2563EB' };
+      if (has(/e-?wal+et|e-?walet|gopay|ovo|dana|shopee|linkaja|qris/)) return { icon: 'qris', color: '#0EA5E9' };
+      if (has(/cash|tunai|kas\b|dompet/)) return { icon: 'wallet', color: '#16A34A' };
+      return { icon: 'wallet', color: '#2F7A74' };
+    }
+    function walletIconBoxHtml(w, opts) {
+      const spec = walletIconSpec(w);
+      return categoryIconBoxHtml({ icon: (w && w.icon) || spec.icon, color: (w && w.color) || spec.color }, opts);
+    }
     function defaultIconForCategoryName(name) {
       const map = {
         'Makan': 'food', 'Transport': 'car', 'Belanja': 'bag', 'Tagihan': 'receipt', 'Hiburan': 'film',
@@ -14438,7 +14455,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.121)';
+      const version = ' (v3.6.122)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -31330,7 +31347,12 @@ PERTANYAAN_USER:
       const c = categoryById(txaiEditCatValue);
       const el = document.getElementById('txaiEditCatLabel');
       if (el) {
-        el.textContent = c ? c.name : 'Pilih kategori';
+        if (c) {
+          el.innerHTML = categoryIconBoxHtml(c, { size: 28, iconSize: 16, radius: 8 }) + '<span>' + escAttr(c.name) + '</span>';
+        } else {
+          el.textContent = 'Pilih kategori';
+        }
+        el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;min-width:0;';
         el.classList.toggle('ph', !c);
       }
     }
@@ -31339,14 +31361,19 @@ PERTANYAAN_USER:
       const w = walletById(txaiEditWalletValue);
       const el = document.getElementById('txaiEditWalletLabel');
       if (el) {
-        el.textContent = w ? w.name : 'Pilih dompet';
+        if (w) {
+          el.innerHTML = walletIconBoxHtml(w, { size: 28, iconSize: 16, radius: 8 }) + '<span>' + escAttr(w.name) + '</span>';
+        } else {
+          el.textContent = 'Pilih dompet';
+        }
+        el.style.cssText = 'display:inline-flex;align-items:center;gap:10px;min-width:0;';
         el.classList.toggle('ph', !w);
       }
     }
 
     function openTxaiEditCategoryPicker() {
       const cats = getCategories().filter(c => c.type === txaiEditTypeValue);
-      const options = cats.map(c => ({ value: c.id, label: c.name }));
+      const options = cats.map(c => ({ value: c.id, label: escAttr(c.name), iconHtml: categoryIconBoxHtml(c, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Kategori', options, txaiEditCatValue, v => {
         txaiEditCatValue = v;
         updateTxaiEditCatLabel();
@@ -31355,7 +31382,7 @@ PERTANYAAN_USER:
 
     function openTxaiEditWalletPicker() {
       const wallets = getWallets();
-      const options = wallets.map(w => ({ value: w.id, label: w.name }));
+      const options = wallets.map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, txaiEditWalletValue, v => {
         txaiEditWalletValue = v;
         updateTxaiEditWalletLabel();
