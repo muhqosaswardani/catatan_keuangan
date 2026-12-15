@@ -3510,6 +3510,19 @@
       gap: 10px;
     }
 
+    .wallet-manage-row .wmr-icon-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      line-height: 0;
+    }
+
+    .wallet-manage-row .wmr-icon-btn:active {
+      transform: scale(.92);
+    }
+
     .wallet-manage-row .wmr-drag {
       width: 26px;
       height: 26px;
@@ -11506,6 +11519,21 @@
       </div>
     </div>
 
+    <!-- ============ MODAL: PILIH ICON DOMPET ============ -->
+    <div class="modal-overlay" id="modalWalletIconPicker">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>Pilih Icon Dompet</h3><button class="modal-close" onclick="closeModal('modalWalletIconPicker')">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="icon-grid" id="walletIconGrid"></div>
+          <div class="color-swatch-row" id="walletIconColorRow" style="margin-top:16px;"></div>
+          <button type="button" class="btn btn-ghost btn-block" style="margin-top:12px;" onclick="resetWalletIcon()">Kembalikan ke Otomatis</button>
+          <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;" onclick="closeModal('modalWalletIconPicker')">Simpan</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ MODAL: FORM TAMBAH/EDIT PENGINGAT BERULANG ============ -->
     <div class="modal-overlay" id="modalRecurringForm">
       <div class="modal">
@@ -12468,6 +12496,22 @@
       plant: { label: 'Tanaman', path: '<path d="M12 22V10M12 10C9 6 4 6 4 11c4 0 7 1 8 3M12 10c3-4 8-4 8 1-4 0-7 1-8 3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' },
       camera: { label: 'Foto/Print', path: '<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="2.1"/>' },
       wallet: { label: 'Dompet', path: '<path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M16 12h3v3h-3a1.5 1.5 0 0 1 0-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+      coins: { label: 'Koin', path: '<circle cx=\"9\" cy=\"9\" r=\"6\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15.5 6.3A6 6 0 1 1 9.3 18M9 7v4M7.5 9H10.5\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      banknote: { label: 'Uang Kertas', path: '<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"2.8\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 12h.01M18 12h.01\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      safe: { label: 'Brankas', path: '<rect x=\"3\" y=\"3\" width=\"18\" height=\"16\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"11\" r=\"3.2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 8v1.5M12 12.5V14M7 19v2M17 19v2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      bitcoin: { label: 'Kripto', path: '<path d=\"M9 6h5a3 3 0 0 1 0 6H9m0 0h6a3 3 0 0 1 0 6H9M9 6v12M11 4v2M14 4v2M11 18v2M14 18v2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      gem: { label: 'Emas/Berlian', path: '<path d=\"M6 3h12l4 6-10 12L2 9l4-6ZM2 9h20M10 3 8 9l4 12 4-12-2-6\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      store: { label: 'Toko/Usaha', path: '<path d=\"M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      building: { label: 'Kantor', path: '<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 7.5h.01M15 7.5h.01M9 12h.01M15 12h.01M10 21v-4h4v4\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      barchart: { label: 'Grafik', path: '<path d=\"M4 20V11M10 20V4M16 20v-6M22 20H2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      star: { label: 'Bintang', path: '<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      globe: { label: 'Global', path: '<circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      crown: { label: 'Mahkota', path: '<path d=\"m3 8 4 4 5-7 5 7 4-4-2 11H5L3 8Z\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      umbrella: { label: 'Dana Darurat', path: '<path d=\"M3 12a9 9 0 0 1 18 0H3ZM12 12v7a2 2 0 0 0 4 0\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      flag: { label: 'Target', path: '<path d=\"M5 21V4M5 4h12l-2 4 2 4H5\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      lock: { label: 'Dana Terkunci', path: '<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4M12 15v2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      percent: { label: 'Bunga/Deposito', path: '<path d=\"M19 5 5 19\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"7\" cy=\"7\" r=\"2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"17\" cy=\"17\" r=\"2\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
+      rocket: { label: 'Rocket', path: '<path d=\"M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2M12 15l-3-3a22 22 0 0 1 2-4c2-3 5-5 10-5 0 5-2 8-5 10a22 22 0 0 1-4 2ZM9 12H4s.5-3 2-4c1.3-.9 4-.5 4-.5M12 15v5s3-.5 4-2c.9-1.3.5-4 .5-4\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"15\" cy=\"9\" r=\"1\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>' },
       more: { label: 'Lainnya', path: '<rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2.1"/><circle cx="8" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="16" cy="12" r="1.2" fill="currentColor"/>' }
     };
     const CATEGORY_ICON_KEYS = Object.keys(CATEGORY_ICONS);
@@ -14455,7 +14499,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.122)';
+      const version = ' (v3.6.123)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -14578,6 +14622,8 @@
             balance: Number(remote.balance) || 0,
             isPrimary,
             order,
+            icon: remote.icon || null,
+            color: remote.color || null,
             createdAt: remote.created_at ? parseSafeDate(remote.created_at) : (remote.createdAt || Date.now()),
             updatedAt: rTime
           });
@@ -14866,6 +14912,8 @@
             balance: w.balance,
             is_primary: !!w.isPrimary,
             sort_order: Number(w.order) || 0,
+            icon: w.icon || null,
+            color: w.color || null,
             created_at: new Date(w.createdAt || Date.now()).toISOString(),
             updated_at: new Date(w.updatedAt || Date.now()).toISOString()
           }));
@@ -18916,7 +18964,7 @@
         ...getWallets().map(w => ({
           value: w.id,
           label: w.name,
-          iconHtml: `<div class="cat-icon-box" style="width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${iconSvgMarkup('wallet', 18)}</div>`
+          iconHtml: walletIconBoxHtml(w, { size: 36, iconSize: 18, radius: 10 })
         }))
       ];
       openPicker('Pilih Dompet', options, filterWalletValue, v => { filterWalletValue = v; renderTransactions(); });
@@ -21145,7 +21193,7 @@
       if (aiScanRows.length === 0) renderAiScanRows();
     }
     function openAiWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, aiWalletValue, v => {
         aiWalletValue = v;
         document.getElementById('aiScanWalletLabel').textContent = walletById(v) ? walletById(v).name : 'Pilih dompet';
@@ -21401,7 +21449,7 @@
       el.classList.toggle('ph', !c);
     }
     function openTxWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, txWalletValue, v => { txWalletValue = v; updateTxWalletLabel(); });
     }
     /* Kategori picker kustom: daftar dropdown + tombol "Tambah kategori baru" di paling bawah,
@@ -21695,7 +21743,7 @@
       document.getElementById('trToLabel').textContent = wt ? wt.name : 'Pilih dompet';
     }
     function openTrFromPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Dari Dompet', options, trFromValue, v => {
         // Kalau dompet asal yang dipilih sama dengan dompet tujuan, tujuan otomatis pindah ke dompet asal sebelumnya
         if (v === trToValue) trToValue = trFromValue;
@@ -21705,7 +21753,7 @@
       });
     }
     function openTrToPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Ke Dompet', options, trToValue, v => {
         // Kalau dompet tujuan yang dipilih sama dengan dompet asal, asal otomatis pindah ke dompet tujuan sebelumnya
         if (v === trFromValue) trFromValue = trToValue;
@@ -22289,7 +22337,7 @@
 
     let debtWalletValue = '';
     function openDebtWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, debtWalletValue, v => { debtWalletValue = v; updateDebtWalletLabel(); });
     }
     function updateDebtWalletLabel() {
@@ -22455,7 +22503,7 @@
       el.classList.toggle('ph', !w);
     }
     function openDebtPayoffWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, debtPayoffWalletValue, v => { debtPayoffWalletValue = v; updateDebtPayoffWalletLabel(); });
     }
     function openDebtPayoffModal(id) {
@@ -24191,6 +24239,7 @@
       <div class="cat-manage-row wallet-manage-row" data-id="${w.id}">
         <div class="wmr-top">
           ${dragHandleHtml}
+          <button type="button" class="wmr-icon-btn" onclick="openWalletIconPicker('${w.id}')" aria-label="Ubah icon dompet">${walletIconBoxHtml(w, { size: 38, iconSize: 20, radius: 11 })}</button>
           <textarea class="wmr-name oneline-ta" rows="1" onblur="renameWalletDirect('${w.id}', this)" oninput="this.value=this.value.replace(/\n/g,'');" onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}" enterkeyhint="done" placeholder="Nama Dompet">${escAttr(w.name)}</textarea>
           ${badgeOrButtonHtml}
         </div>
@@ -24719,6 +24768,49 @@
     let catLongPressTimer = null;
     let catManagePickedIcon = 'more';
     let catManagePickedColor = CATEGORY_COLOR_PALETTE[0];
+    /* ===== Icon & warna per dompet (Kelola Dompet) ===== */
+    let walletIconEditingId = null;
+    function updateWalletVisual(id, patch) {
+      const ws = getWallets();
+      const w = ws.find(x => x.id === id);
+      if (!w) return;
+      Object.assign(w, patch, { updatedAt: Date.now() });
+      setWallets(ws);
+      if (typeof renderWalletManageList === 'function') renderWalletManageList();
+    }
+    function renderWalletIconPicker() {
+      const w = getWallets().find(x => x.id === walletIconEditingId);
+      if (!w) return;
+      const spec = walletIconSpec(w);
+      const activeIcon = w.icon || spec.icon;
+      const activeColor = w.color || spec.color;
+      document.getElementById('walletIconGrid').innerHTML = CATEGORY_ICON_KEYS.filter(k => k !== 'more').map(key => `
+    <button type="button" class="icon-grid-btn${key === activeIcon ? ' selected' : ''}" onclick="pickWalletIcon('${key}')" aria-label="${CATEGORY_ICONS[key].label}">${iconSvgMarkup(key, 24)}</button>`).join('');
+      document.getElementById('walletIconColorRow').innerHTML = CATEGORY_COLOR_PALETTE.map(c => `
+    <span class="color-swatch${c.toLowerCase() === String(activeColor).toLowerCase() ? ' selected' : ''}" style="background:${c}" onclick="pickWalletColor('${c}')"></span>`).join('');
+    }
+    function openWalletIconPicker(id) {
+      walletIconEditingId = id;
+      renderWalletIconPicker();
+      openModal('modalWalletIconPicker');
+    }
+    function pickWalletIcon(key) {
+      const w = getWallets().find(x => x.id === walletIconEditingId);
+      if (!w) return;
+      updateWalletVisual(walletIconEditingId, { icon: key, color: w.color || walletIconSpec(w).color });
+      renderWalletIconPicker();
+    }
+    function pickWalletColor(color) {
+      const w = getWallets().find(x => x.id === walletIconEditingId);
+      if (!w) return;
+      updateWalletVisual(walletIconEditingId, { color, icon: w.icon || walletIconSpec(w).icon });
+      renderWalletIconPicker();
+    }
+    function resetWalletIcon() {
+      updateWalletVisual(walletIconEditingId, { icon: null, color: null });
+      renderWalletIconPicker();
+    }
+
     let catEditingId = null; // jika diisi, icon-picker sedang mengedit icon kategori yang sudah ada (bukan form tambah baru)
     function setCatManageType(type) {
       catManageType = type;
@@ -25353,7 +25445,7 @@
       const options = getWallets().map(w => ({
         value: w.id,
         label: w.name,
-        iconHtml: `<div class="cat-icon-box" style="width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${iconSvgMarkup('wallet', 18)}</div>`
+        iconHtml: walletIconBoxHtml(w, { size: 36, iconSize: 18, radius: 10 })
       }));
       openPicker('Pilih Dompet', options, recWalletValue, v => { recWalletValue = v; updateRecWalletLabel(); });
     }
@@ -25515,7 +25607,7 @@
       el.classList.toggle('ph', !w);
     }
     function openRecConfirmWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, recConfirmWalletValue, v => { recConfirmWalletValue = v; updateRecConfirmWalletLabel(); });
     }
     function submitRecurringConfirm() {
@@ -25636,7 +25728,7 @@
       el.classList.toggle('ph', !w);
     }
     function openQtxWalletPicker() {
-      const options = getWallets().map(w => ({ value: w.id, label: w.name }));
+      const options = getWallets().map(w => ({ value: w.id, label: escAttr(w.name), iconHtml: walletIconBoxHtml(w, { size: 40, iconSize: 20, radius: 12 }) }));
       openPicker('Pilih Dompet', options, qtxWalletValue, v => { qtxWalletValue = v; updateQtxWalletLabel(); });
     }
     function submitQuickTx() {
