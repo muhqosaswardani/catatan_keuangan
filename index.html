@@ -4597,11 +4597,31 @@
     .txai-tx-row .l {
       color: var(--ink-soft);
       font-size: 13px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .txai-tx-row .v {
       font-weight: 700;
       color: var(--ink);
+      min-width: 0;
+      margin-left: 16px;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    /* Keterangan panjang: label di atas, isi di bawah rata kiri */
+    .txai-tx-row.note {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .txai-tx-row.note .v {
+      margin-left: 0;
+      text-align: left;
+      line-height: 1.45;
+      width: 100%;
     }
 
     .txai-tx-actions {
@@ -14499,7 +14519,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.123)';
+      const version = ' (v3.6.124)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -31399,7 +31419,7 @@ PERTANYAAN_USER:
         }
 
         html += '<div class="txai-tx-card" data-tx-id="' + t.id + '">' +
-          '<div class="txai-tx-row"><span class="l">Keterangan</span><span class="v">' + escAttr(t.note) + '</span></div>' +
+          '<div class="txai-tx-row note"><span class="l">Keterangan</span><span class="v">' + escAttr(t.note) + '</span></div>' +
           '<div class="txai-tx-row"><span class="l">Kategori</span><span class="v">' + escAttr((cat && cat.name) || t.category || (t.type === 'transfer' ? 'Transfer' : '-')) + '</span></div>' +
           '<div class="txai-tx-row"><span class="l">Bank / Dompet</span><span class="v">' + escAttr(walletDisplay) + '</span></div>' +
           '<div class="txai-tx-row"><span class="l">Tanggal</span><span class="v">' + escAttr(dateDisplay) + '</span></div>' +
