@@ -14519,7 +14519,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.124)';
+      const version = ' (v3.6.125)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -31609,9 +31609,15 @@ PERTANYAAN_USER:
     function deleteTxaiQuickTx(id) {
       deleteTransaction(id); // fungsi hapus transaksi yang sudah ada di app
       showToast('Transaksi dihapus');
-      // Refresh kartu di layar hasil biar kartu yang dihapus hilang juga dari tampilan.
-      const card = event && event.target && event.target.closest('.txai-tx-card');
-      if (card) card.remove();
+      // Render ulang seluruh hasil dari sisa batch supaya judul, jumlah, dan total ikut terhitung ulang.
+      lastProcessedTxaiQuickTxs = lastProcessedTxaiQuickTxs.filter(x => x !== id);
+      const remaining = getTransactions().filter(t => t.id !== id && lastProcessedTxaiQuickTxs.includes(t.id));
+      if (!remaining.length) {
+        document.getElementById('txaiQuickResultBody').innerHTML =
+          '<div style="text-align:center;font-size:15px;font-weight:700;margin:40px 0 8px;">Semua transaksi dihapus</div>';
+        return;
+      }
+      renderTxaiQuickResult(remaining.filter(t => !t.isDraft), remaining.filter(t => t.isDraft));
     }
 
     // Kirim notifikasi PWA untuk 1 transaksi (dipanggil per-item, tidak pernah digabung).
