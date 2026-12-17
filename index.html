@@ -4572,6 +4572,46 @@
       }
     }
 
+    .txai-result-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 18px 0 14px;
+    }
+
+    .txai-result-head .ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .txai-result-head .ttl {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .txai-result-head.warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .txai-result-head.warn .ico {
+      background: var(--warn);
+    }
+
     .txai-tx-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -14519,7 +14559,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.125)';
+      const version = ' (v3.6.126)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -31395,12 +31435,14 @@ PERTANYAAN_USER:
       const all = [...savedTxs, ...draftTxs];
       const total = savedTxs.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0);
       let html = '';
-      if (all.length > 1) {
-        html += '<div class="saved-title" style="text-align:center;font-size:18px;font-weight:800;margin:18px 0 4px;">' + all.length + ' Transaksi Diproses</div>';
-        html += '<div class="saved-sub" style="text-align:center;font-size:12.5px;color:var(--ink-soft);margin:0 0 14px;">AI mendeteksi ' + all.length + ' transaksi berbeda dari catatanmu — masing-masing tercatat terpisah.</div>';
-      } else {
-        html += '<div class="saved-title" style="text-align:center;font-size:18px;font-weight:800;margin:18px 0 4px;">' + (draftTxs.length ? 'Butuh Dilengkapi' : 'Tersimpan Otomatis') + '</div>';
-      }
+      const isDraftHead = all.length === 1 && draftTxs.length > 0;
+      const headTitle = all.length > 1 ? (all.length + ' Transaksi Diproses') : (draftTxs.length ? 'Butuh Dilengkapi' : 'Tersimpan Otomatis');
+      const headIcon = isDraftHead
+        ? '<path d="M12 8v5M12 16.5v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+        : '<path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+      html += '<div class="txai-result-head' + (isDraftHead ? ' warn' : '') + '">' +
+        '<span class="ico"><svg viewBox="0 0 24 24" width="22" height="22">' + headIcon + '</svg></span>' +
+        '<span class="ttl">' + headTitle + '</span></div>';
       all.forEach(t => {
         const cats = getCategories();
         const cat = cats.find(c => c.id === t.categoryId);
