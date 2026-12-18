@@ -4650,18 +4650,14 @@
       overflow-wrap: anywhere;
     }
 
-    /* Keterangan panjang: label di atas, isi di bawah rata kiri */
+    /* Keterangan panjang: tetap di kanan, teks turun ke bawah rata kanan, label sejajar baris pertama */
     .txai-tx-row.note {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
+      align-items: baseline;
     }
 
     .txai-tx-row.note .v {
-      margin-left: 0;
-      text-align: left;
-      line-height: 1.45;
-      width: 100%;
+      flex: 1;
+      line-height: 1.4;
     }
 
     .txai-tx-actions {
@@ -14559,7 +14555,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.126)';
+      const version = ' (v3.6.127)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
