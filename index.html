@@ -14555,7 +14555,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.127)';
+      const version = ' (v3.6.128)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -14660,6 +14660,8 @@
             balance: Number(item.balance) || 0,
             isPrimary: !!item.isPrimary,
             order: (item.order !== undefined && item.order !== null) ? Number(item.order) : 9999,
+            icon: item.icon || null,
+            color: item.color || null,
             createdAt: item.createdAt || Date.now(),
             updatedAt: item.updatedAt || 0
           });
@@ -14949,6 +14951,8 @@
             balance: Number(r.balance) || 0,
             isPrimary: !!r.is_primary,
             order: (r.sort_order !== undefined && r.sort_order !== null) ? Number(r.sort_order) : 9999,
+            icon: r.icon || null,
+            color: r.color || null,
             createdAt: r.created_at ? parseSafeDate(r.created_at) : Date.now(),
             updatedAt: parseSafeDate(r.updated_at)
           }));
