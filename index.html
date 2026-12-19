@@ -7927,6 +7927,13 @@
     /* =========================================================
        2. TEMA PASTEL LUCU — SHARED STRUCTURE (ala Tabungan Nikah.html)
        ========================================================= */
+    /* Font tema pastel: Fredoka di-host sendiri, dengan pemetaan ketebalan yang lebih tipis.
+       Fredoka asli jauh lebih tebal dari Inter/Sora bawaan, jadi weight yang diminta CSS dipetakan turun:
+       <=500 -> Regular(400), 600-700 -> Medium(500), 800-900 -> SemiBold(600). */
+    @font-face { font-family: 'Fredoka Soft'; font-style: normal; font-weight: 100 500; font-display: swap; src: url('fonts/fredoka-400.woff2') format('woff2'); }
+    @font-face { font-family: 'Fredoka Soft'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('fonts/fredoka-500.woff2') format('woff2'); }
+    @font-face { font-family: 'Fredoka Soft'; font-style: normal; font-weight: 800 900; font-display: swap; src: url('fonts/fredoka-600.woff2') format('woff2'); }
+
     html[data-theme^="pastel-"] {
       --radius-l: 22px;
       --radius-m: 18px;
@@ -7943,7 +7950,7 @@
     }
 
     html[data-theme^="pastel-"] body {
-      font-family: 'Fredoka', "Trebuchet MS", system-ui, -apple-system, sans-serif !important;
+      font-family: 'Fredoka Soft', 'Fredoka', "Trebuchet MS", system-ui, -apple-system, sans-serif !important;
       background: var(--bg);
       color: var(--ink);
     }
@@ -7954,7 +7961,7 @@
     html[data-theme^="pastel-"] .num,
     html[data-theme^="pastel-"] .month-nav-label,
     html[data-theme^="pastel-"] .keypad-key {
-      font-family: 'Fredoka', "Trebuchet MS", system-ui, sans-serif !important;
+      font-family: 'Fredoka Soft', 'Fredoka', "Trebuchet MS", system-ui, sans-serif !important;
     }
 
     html[data-theme^="pastel-"] .pastel-hero-mascot {
@@ -8548,13 +8555,6 @@
         var t = localStorage.getItem('kaslyai_user_theme');
         if (t && t !== 'default-light') {
           document.documentElement.setAttribute('data-theme', t);
-          if (t.indexOf('pastel-') === 0) {
-            var l = document.createElement('link');
-            l.id = 'kaslyai-pastel-font';
-            l.rel = 'stylesheet';
-            l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap';
-            document.head.appendChild(l);
-          }
         }
       } catch (e) {}
     })();
@@ -14555,7 +14555,7 @@
     function updateSyncStatusUI(status, isManual) {
       const label = document.getElementById('lastSyncLabel');
       if (!label) return;
-      const version = ' (v3.6.128)';
+      const version = ' (v3.6.129)';
       if (status === 'syncing' && isManual) {
         label.innerHTML = ICON_SYNC + ' Sinkronisasi...' + version;
       } else if (status === 'online') {
@@ -15836,14 +15836,7 @@
       return 'default-light';
     }
 
-    function ensurePastelFontLoaded() {
-      if (document.getElementById('kaslyai-pastel-font')) return;
-      const link = document.createElement('link');
-      link.id = 'kaslyai-pastel-font';
-      link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap';
-      document.head.appendChild(link);
-    }
+    function ensurePastelFontLoaded() { /* font Fredoka Soft kini di-host sendiri (fonts/), tidak perlu load dari Google */ }
 
     function applyThemeIcons(themeId) {
       const usePastel = isPastelTheme(themeId);
@@ -18765,7 +18758,7 @@
       const chartGridColor = cs ? (cs.getPropertyValue('--line').trim() || 'rgba(255,255,255,.1)') : undefined;
       const chartIncColor = cs ? (cs.getPropertyValue('--income').trim() || '#1E8F5A') : '#1E8F5A';
       const chartExpColor = cs ? (cs.getPropertyValue('--expense').trim() || '#C4453B') : '#C4453B';
-      const chartFontFam = (typeof isPastelTheme === 'function' && isPastelTheme()) ? 'Fredoka' : 'Inter';
+      const chartFontFam = (typeof isPastelTheme === 'function' && isPastelTheme()) ? 'Fredoka Soft' : 'Inter';
       const chartScaleOpt = useCustomTrendTheme
         ? {
             y: { beginAtZero: true, grace: '12%', grid: { color: chartGridColor }, ticks: { color: chartInkSoft, callback: (v, i, ticks) => formatTrendAxisJt(v, i, ticks), font: { size: 10, family: chartFontFam }, maxTicksLimit: 6 } },
